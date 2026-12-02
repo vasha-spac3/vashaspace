@@ -45,7 +45,8 @@
 .editorial-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
-  gap: 9%;
+  column-gap: 9%;
+  row-gap: 32px;
   padding-top: 50px;
 }
 .editorial-layout article > section {

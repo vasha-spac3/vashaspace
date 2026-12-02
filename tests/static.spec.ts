@@ -53,7 +53,58 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   await new Promise<void>((r, j) => server.close((e) => (e ? j(e) : r())));
 });
-test('fictional property HTML is excluded from release indexing',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();const response=await page.goto(`http://127.0.0.1:4182${base}/properties/2-bedroom-apartment-naivasha-town-unit-1/`);expect(response?.status()).toBe(indexable?404:200);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');expect((await page.content()).includes('"@type":"RealEstateListing"')).toBe(false);await context.close();});
+
+test("editorial sections stay separated and landlord promotion is hidden", async ({
+  page,
+}, info) => {
+  const widths =
+    info.project.name === "mobile" ? [360, 390, 760] : [1024, 1440];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of [
+      "/guides/",
+      "/rent/naivasha/",
+      "/neighbourhoods/kabati/",
+    ]) {
+      await page.goto(`http://127.0.0.1:4182${base}${path}`);
+      const layout = await page.locator(".editorial-layout").boundingBox();
+      const aside = await page.locator(".editorial-aside").boundingBox();
+      const related = await page.locator(".related-content").boundingBox();
+      expect(layout).not.toBeNull();
+      expect(aside).not.toBeNull();
+      expect(related).not.toBeNull();
+      expect(related!.y).toBeGreaterThanOrEqual(
+        Math.max(layout!.y + layout!.height, aside!.y + aside!.height),
+      );
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true);
+    }
+  }
+  await page.goto(`http://127.0.0.1:4182${base}/`);
+  await expect(page.locator('a[href*="/landlord"]')).toHaveCount(0);
+  await expect(page.locator(".landlord-cta")).toHaveCount(0);
+});
+test("fictional property HTML is excluded from release indexing", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const response = await page.goto(
+    `http://127.0.0.1:4182${base}/properties/2-bedroom-apartment-naivasha-town-unit-1/`,
+  );
+  expect(response?.status()).toBe(indexable ? 404 : 200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex,follow",
+  );
+  expect((await page.content()).includes('"@type":"RealEstateListing"')).toBe(
+    false,
+  );
+  await context.close();
+});
 test("clean nested public URLs contain useful HTML without JavaScript", async ({
   browser,
 }, info) => {

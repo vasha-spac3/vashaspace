@@ -41,9 +41,6 @@ export default function Header() {
           <NavLink to="/explore">Find a space</NavLink>
           <Link to="/rent/naivasha/">Rentals</Link>
           <NavLink to="/guides/">Rental guides</NavLink>
-          <NavLink to="/landlord">
-            For landlords <ArrowUpRight size={13} />
-          </NavLink>
         </nav>
         <div className="header-actions">
           <Link to="/tenant" className="icon-button" aria-label="Saved spaces">

@@ -320,27 +320,6 @@ export default function Home() {
               ))}
           </div>
         </section>
-        <section className="landlord-cta reveal">
-          <div>
-            <span className="eyebrow light">
-              GOOD HOMES DESERVE TO BE FOUND.
-            </span>
-            <h2>
-              Your space.
-              <br />
-              Someone’s <em>next chapter.</em>
-            </h2>
-            <p>Connect your available rentals with people looking for home.</p>
-            <Link className="button cream" to="/landlord">
-              Explore the landlord portal <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <OptimizedImage
-            src={photo(1, 1000)}
-            alt="Reference interior with warm natural materials"
-            loading="lazy"
-          />
-        </section>
       </main>
       <footer>
         <div className="footer-top">
@@ -353,7 +332,6 @@ export default function Home() {
           <div>
             <Link to="/rent/naivasha/">Rent in Naivasha</Link>
             <Link to="/guides/">Rental guides</Link>
-            <Link to="/landlord">Landlord prototype</Link>
             <Link to="/tenant">My space</Link>
             <Link to="/admin">Admin prototype</Link>
           </div>

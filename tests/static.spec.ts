@@ -1,0 +1,128 @@
+import { test, expect } from "./fixtures";
+import { createServer, type Server } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { resolve, extname, sep } from "node:path";
+let server: Server;
+let base = "";
+let indexable = false;
+test.beforeAll(async () => {
+  const manifest = JSON.parse(await readFile("dist/seo-manifest.json", "utf8"));
+  base = manifest.base.replace(/\/$/, "");
+  indexable = manifest.indexable;
+  server = createServer(async (req, res) => {
+    const path = decodeURIComponent(
+      new URL(req.url || "/", "http://localhost").pathname,
+    );
+    const root = resolve("dist");
+    let file = resolve(root, "." + path.slice(base.length));
+    if (
+      (base && !path.startsWith(base + "/")) ||
+      (file !== root && !file.startsWith(root + sep))
+    ) {
+      res.writeHead(404).end();
+      return;
+    }
+    try {
+      if ((await stat(file)).isDirectory()) file = resolve(file, "index.html");
+      const body = await readFile(file);
+      const mime: Record<string, string> = {
+        ".html": "text/html",
+        ".js": "application/javascript",
+        ".css": "text/css",
+        ".webp": "image/webp",
+        ".avif": "image/avif",
+        ".woff2": "font/woff2",
+        ".svg": "image/svg+xml",
+        ".xml": "application/xml",
+        ".json": "application/json",
+        ".txt": "text/plain",
+      };
+      res
+        .writeHead(200, {
+          "Content-Type": mime[extname(file)] || "application/octet-stream",
+        })
+        .end(body);
+    } catch {
+      res
+        .writeHead(404, { "Content-Type": "text/html" })
+        .end(await readFile(resolve(root, "404.html")));
+    }
+  });
+  await new Promise<void>((r) => server.listen(4182, "127.0.0.1", r));
+});
+test.afterAll(async () => {
+  await new Promise<void>((r, j) => server.close((e) => (e ? j(e) : r())));
+});
+test('fictional property HTML is excluded from release indexing',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();const response=await page.goto(`http://127.0.0.1:4182${base}/properties/2-bedroom-apartment-naivasha-town-unit-1/`);expect(response?.status()).toBe(indexable?404:200);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');expect((await page.content()).includes('"@type":"RealEstateListing"')).toBe(false);await context.close();});
+test("clean nested public URLs contain useful HTML without JavaScript", async ({
+  browser,
+}, info) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: info.project.use.viewport,
+  });
+  const page = await context.newPage();
+  for (const path of [
+    "/",
+    "/rent/naivasha/two-bedroom/",
+    "/neighbourhoods/kabati/",
+    "/guides/what-to-check-before-renting/",
+  ]) {
+    const response = await page.goto(`http://127.0.0.1:4182${base}${path}`);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toBeVisible();
+    expect((await page.locator("main").innerText()).length).toBeGreaterThan(
+      300,
+    );
+    await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+      "href",
+      `https://vashaspace.co.ke${path}`,
+    );
+    await expect(page.locator("meta[name=robots]")).toHaveAttribute(
+      "content",
+      indexable ? /^index,/ : /^noindex,/,
+    );
+    await page.reload();
+    await expect(page.locator("h1")).toBeVisible();
+  }
+  await page.screenshot({
+    path: `test-results/${info.project.name}-seo-no-js.png`,
+    fullPage: true,
+  });
+  const missing = await page.goto(
+    `http://127.0.0.1:4182${base}/missing-public-page/`,
+  );
+  expect(missing?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { name: /This space hasn’t/ }),
+  ).toBeVisible();
+  await context.close();
+});
+test("clean routes hydrate into working navigation and preserve social metadata", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  const missing: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.url().startsWith("http://127.0.0.1:4182") && r.status() >= 400)
+      missing.push(r.url());
+  });
+  await page.goto(`http://127.0.0.1:4182${base}/guides/`);
+  await page.locator(".journal-card").first().click();
+  await expect(page).toHaveURL(
+    /\/guides\/best-neighbourhoods-to-rent-in-naivasha\/$/,
+  );
+  await page.reload();
+  await expect(page.locator("h1")).toContainText("The best neighbourhood");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    /Choosing a neighbourhood/,
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /^https:\/\/vashaspace.co.ke\//,
+  );
+  expect(errors).toEqual([]);
+  expect(missing).toEqual([]);
+});

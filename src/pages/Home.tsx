@@ -1,0 +1,371 @@
+import OptimizedImage from "../components/OptimizedImage";
+import { useEffect, useRef, useState, useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Search,
+  MapPin,
+  Check,
+  MoveUpRight,
+} from "lucide-react";
+
+import { useStore } from "../state/store";
+import { photo, neighbourhoods } from "../data/seed";
+import { recentlyConfirmed } from "../features/search/filter";
+import PropertyCard from "../components/PropertyCard";
+import { Wordmark } from "../components/Header";
+import { publicUnits, propertyPath } from "../seo/config";
+
+export default function Home() {
+  const root = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const [area, setArea] = useState("");
+  const [type, setType] = useState("");
+  const allUnits = useStore((s) => s.units);
+  const units = useMemo(() => publicUnits(allUnits), [allUnits]);
+  const days = useStore((s) => s.reconfirmDays);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    let revert = () => {};
+    const start = () => {
+      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ gsap }, { ScrollTrigger }]) => {
+          if (cancelled) return;
+          gsap.registerPlugin(ScrollTrigger);
+          const ctx = gsap.context(() => {
+            gsap.from(".hero-copy > *", {
+              y: 25,
+              duration: 0.85,
+              stagger: 0.1,
+              ease: "power2.out",
+            });
+            gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) =>
+              gsap.from(el, {
+                y: 30,
+                opacity: 0,
+                duration: 0.7,
+                scrollTrigger: { trigger: el, start: "top 92%" },
+              }),
+            );
+          }, root);
+          revert = () => ctx.revert();
+        },
+      );
+    };
+    window.addEventListener("scroll", start, { once: true, passive: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("scroll", start);
+      revert();
+    };
+  }, []);
+  return (
+    <div ref={root}>
+      <main>
+        <section className="hero">
+          <OptimizedImage
+            className="hero-image"
+            src={photo(4, 1200)}
+            width={1800}
+            height={1200}
+            sizes="100vw"
+            srcSet={`${photo(4, 480)} 480w, ${photo(4, 800)} 800w, ${photo(4, 1200)} 1200w, ${photo(4, 1800)} 1800w`}
+            alt="Architectural reference of a contemporary home surrounded by greenery"
+            fetchPriority="high"
+          />
+          <div className="hero-shade" />
+          <div className="hero-copy">
+            <span className="eyebrow light">
+              <i /> ROOTED IN NAIVASHA. MADE FOR YOU.
+            </span>
+            <h1>
+              A new place.
+              <br />A new <em>possibility.</em>
+            </h1>
+            <p>
+              Find a space that feels like you.
+              <br />
+              Real availability. Local insight. A better way home.
+            </p>
+            <Link className="hero-link" to="/explore">
+              Discover your next space <ArrowUpRight size={18} />
+            </Link>
+          </div>
+          <div className="hero-note">
+            <span>01 — A DIFFERENT WAY TO FIND HOME</span>
+            <span>
+              Naivasha, Kenya <MapPin size={14} />
+            </span>
+          </div>
+          <span className="hero-caption">
+            Architectural reference photography · Sample platform
+          </span>
+        </section>
+        <div className="search-wrap">
+          <form
+            className="home-search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              navigate(
+                `/explore?neighbourhood=${encodeURIComponent(area)}&type=${type}`,
+              );
+            }}
+          >
+            <div className="search-intro">
+              <span className="small-label">YOUR NEXT CHAPTER</span>
+              <strong>Where feels like home?</strong>
+            </div>
+            <label>
+              <span>LOCATION</span>
+              <select
+                aria-label="Search neighbourhood"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
+              >
+                <option value="">All of Naivasha</option>
+                {neighbourhoods.map((n) => (
+                  <option key={n.name}>{n.name}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>PROPERTY TYPE</span>
+              <select
+                aria-label="Search property type"
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+              >
+                <option value="">Any space</option>
+                <option>Apartment</option>
+                <option>House</option>
+                <option>Studio</option>
+              </select>
+            </label>
+            <button className="button primary">
+              <Search size={17} /> Find my space <ArrowUpRight size={16} />
+            </button>
+          </form>
+          <div className="search-foot">
+            <span>
+              <Check size={13} /> Availability you can see
+            </span>
+            <span>
+              <Check size={13} /> Neighbourhoods you can explore
+            </span>
+            <span className="demo-text">
+              An interactive demo. All properties are samples.
+            </span>
+          </div>
+        </div>
+        <section className="section reveal">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">GOOD SPACES. NEW BEGINNINGS.</span>
+              <h2>
+                Find your kind of <em>home.</em>
+              </h2>
+            </div>
+            <Link className="text-link" to="/explore">
+              Explore all spaces <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div className="property-grid">
+            {units
+              .filter((u) => recentlyConfirmed(u, days))
+              .slice(0, 3)
+              .map((unit) => (
+                <PropertyCard
+                  key={unit.id}
+                  unit={unit}
+                  onSelect={(id) =>
+                    navigate(propertyPath(units.find((u) => u.id === id)!))
+                  }
+                />
+              ))}
+          </div>
+        </section>
+        <section className="neighbourhood-section section reveal">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">A PLACE IS MORE THAN FOUR WALLS.</span>
+              <h2>
+                Find your <em>neighbourhood.</em>
+              </h2>
+            </div>
+            <p>
+              From the energy of town to the calm of the lake.
+              <br />
+              Get to know the places you could call home.
+            </p>
+          </div>
+          <div className="neighbourhood-grid">
+            {[0, 4, 6, 1].map((idx, i) => (
+              <Link
+                key={idx}
+                to={`/neighbourhoods/${neighbourhoods[idx].name.toLowerCase().replace(/ /g, "-")}/`}
+                className="neighbourhood-card"
+              >
+                <OptimizedImage
+                  src={photo(i + 2, 700)}
+                  alt={`Illustrative atmosphere for ${neighbourhoods[idx].name}`}
+                  loading="lazy"
+                />
+                <div>
+                  <span>0{i + 1} / NAIVASHA</span>
+                  <h3>{neighbourhoods[idx].name}</h3>
+                  <p>{neighbourhoods[idx].description}</p>
+                </div>
+                <ArrowUpRight />
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="map-story reveal">
+          <div className="map-story-art">
+            <div className="map-grid" />
+            <span className="lake-shape">
+              LAKE
+              <br />
+              NAIVASHA
+            </span>
+            <span className="preview-label pl1">KSh 18,500</span>
+            <span className="preview-label pl2">KSh 12,000</span>
+            <span className="preview-label pl3">KSh 24,000</span>
+            <span className="town-label">NAIVASHA</span>
+            <Link to="/explore" className="button primary">
+              Open interactive map <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <div className="map-story-copy">
+            <span className="eyebrow">LOOK AROUND. FEEL AT HOME.</span>
+            <h2>
+              Your search.
+              <br />
+              <em>Your boundaries.</em>
+            </h2>
+            <p>
+              Some places just feel right. Explore the map, draw around an area
+              you love, and discover the available spaces inside it.
+            </p>
+            <Link className="text-link" to="/explore">
+              Find home on the map <ArrowRight size={17} />
+            </Link>
+            <div className="map-benefit">
+              <MapPin />
+              <span>
+                Local perspective.
+                <small>Built for Naivasha, one neighbourhood at a time.</small>
+              </span>
+            </div>
+          </div>
+        </section>
+        <section className="section reveal">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">LESS GUESSWORK. MORE POSSIBILITY.</span>
+              <h2>
+                A simpler way <em>home.</em>
+              </h2>
+            </div>
+          </div>
+          <div className="steps">
+            {[
+              [
+                "01",
+                "Explore your possibilities",
+                "Search the map. Get to know the neighbourhood. Find what fits your life.",
+              ],
+              [
+                "02",
+                "Find a genuinely open door",
+                "See the availability status and when it was last confirmed.",
+              ],
+              [
+                "03",
+                "Make your next move",
+                "Save your favourites and request a viewing when you’re ready.",
+              ],
+            ].map(([n, t, d]) => (
+              <div key={n}>
+                <span>
+                  {n}
+                  <MoveUpRight size={20} />
+                </span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="section fresh-section reveal">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">OPEN DOORS, RECENTLY CONFIRMED.</span>
+              <h2>
+                Ready for your <em>next move.</em>
+              </h2>
+            </div>
+            <span className="confirmation-note">
+              <i /> Reconfirmation every {days} days
+            </span>
+          </div>
+          <div className="property-grid">
+            {units
+              .filter((u) => recentlyConfirmed(u, days))
+              .slice(3, 6)
+              .map((unit) => (
+                <PropertyCard key={unit.id} unit={unit} />
+              ))}
+          </div>
+        </section>
+        <section className="landlord-cta reveal">
+          <div>
+            <span className="eyebrow light">
+              GOOD HOMES DESERVE TO BE FOUND.
+            </span>
+            <h2>
+              Your space.
+              <br />
+              Someone’s <em>next chapter.</em>
+            </h2>
+            <p>Connect your available rentals with people looking for home.</p>
+            <Link className="button cream" to="/landlord">
+              Explore the landlord portal <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <OptimizedImage
+            src={photo(1, 1000)}
+            alt="Reference interior with warm natural materials"
+            loading="lazy"
+          />
+        </section>
+      </main>
+      <footer>
+        <div className="footer-top">
+          <Wordmark />
+          <p>
+            Find your next space.
+            <br />
+            Made for Naivasha.
+          </p>
+          <div>
+            <Link to="/rent/naivasha/">Rent in Naivasha</Link>
+            <Link to="/guides/">Rental guides</Link>
+            <Link to="/landlord">Landlord prototype</Link>
+            <Link to="/tenant">My space</Link>
+            <Link to="/admin">Admin prototype</Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} VashaSpace</span>
+          <span>
+            Sample listings · Approximate locations · Unsplash photography
+          </span>
+          <span>NAIVASHA, KENYA ↗</span>
+        </div>
+      </footer>
+    </div>
+  );
+}

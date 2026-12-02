@@ -1,0 +1,270 @@
+.editorial-page {
+  max-width: 1350px;
+  margin: auto;
+  padding: 28px 6% 70px;
+}
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  font-size: 10px;
+  color: #68765e;
+  margin-bottom: 25px;
+}
+.breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumbs > [aria-current] {
+  color: #5d6855;
+}
+.editorial-hero {
+  padding: 54px 0 48px;
+  border-bottom: 1px solid #dce2d4;
+  max-width: 1000px;
+}
+.editorial-hero h1 {
+  font-size: 58px;
+  line-height: 1.12;
+  margin: 20px 0 22px;
+  max-width: 850px;
+}
+.editorial-hero > p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #65735b;
+  max-width: 710px;
+}
+.editorial-hero > small {
+  display: block;
+  margin-top: 22px;
+  color: #68765e;
+  font-size: 10px;
+}
+.editorial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 9%;
+  padding-top: 50px;
+}
+.editorial-layout article > section {
+  margin-bottom: 37px;
+}
+.editorial-layout article h2 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  line-height: 1.3;
+  margin: 0 0 19px;
+}
+.editorial-layout article p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #526148;
+  margin: 0 0 17px;
+}
+.editorial-layout article ul {
+  list-style: disc;
+  padding-left: 22px;
+  color: #526148;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+.editorial-sources {
+  border-top: 1px solid #dce2d4;
+  padding-top: 27px;
+}
+.editorial-sources a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #244d3d;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.editorial-aside {
+  position: sticky;
+  top: 30px;
+  align-self: start;
+  background: #eef2e7;
+  border: 1px solid #dce3d2;
+  border-radius: 5px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.editorial-aside h2 {
+  font-size: 25px;
+  letter-spacing: -0.9px;
+}
+.editorial-aside > p {
+  font-size: 12px;
+  color: #5b6b50;
+}
+.editorial-aside > h3 {
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  margin-top: 13px;
+}
+.editorial-aside > a:not(.button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  border-bottom: 1px solid #d7e0cd;
+  padding-bottom: 11px;
+}
+.editorial-listings {
+  margin-top: 50px;
+  border-top: 1px solid #dce2d4;
+  padding-top: 40px;
+}
+.editorial-listings h2 {
+  font-size: 29px;
+}
+.prototype-copy {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #59694e;
+  max-width: 750px;
+  margin: 0 0 25px;
+}
+.related-content {
+  margin-top: 50px;
+  border-top: 1px solid #dce2d4;
+  padding-top: 35px;
+}
+.related-content > h2 {
+  font-size: 29px;
+  margin-bottom: 25px;
+}
+.related-content > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px 30px;
+}
+.related-content a {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #e2e7db;
+}
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+.journal-card {
+  display: block;
+  padding: 30px;
+  border: 1px solid #dce2d4;
+  border-radius: 5px;
+  background: white;
+}
+.journal-card h2 {
+  font-size: 27px !important;
+  margin-top: 16px !important;
+}
+.journal-card .text-link {
+  margin-top: 12px;
+}
+.editorial-footer {
+  padding: 30px 6%;
+  border-top: 1px solid #dce2d4;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 11px;
+  color: #5b6b50;
+}
+.not-found {
+  padding: 100px 7%;
+  min-height: 75vh;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 30px;
+}
+.not-found h1 {
+  font-size: 68px;
+  line-height: 1.1;
+}
+.not-found p {
+  font-size: 15px;
+  color: #65735b;
+}
+picture {
+  display: contents;
+}
+.editorial-page .property-card .availability {
+  font-size: 8px;
+}
+.editorial-page .card-title {
+  font-size: 13px;
+}
+.editorial-page .location {
+  color: #64735a;
+}
+.editorial-page .specs {
+  color: #5c6e50;
+}
+@media (max-width: 760px) {
+  .editorial-page {
+    padding: 23px 23px 50px;
+  }
+  .editorial-hero {
+    padding: 28px 0 35px;
+  }
+  .editorial-hero h1 {
+    font-size: 39px;
+    margin-top: 17px;
+    letter-spacing: -1.8px;
+  }
+  .editorial-hero > p {
+    font-size: 15px;
+  }
+  .editorial-layout {
+    grid-template-columns: 1fr;
+    padding-top: 34px;
+  }
+  .editorial-layout article h2 {
+    font-size: 26px;
+  }
+  .editorial-layout article p {
+    font-size: 14px;
+  }
+  .editorial-aside {
+    position: static;
+    margin-top: 15px;
+  }
+  .editorial-listings {
+    margin-top: 38px;
+  }
+  .related-content > div {
+    grid-template-columns: 1fr;
+  }
+  .editorial-footer {
+    flex-wrap: wrap;
+    font-size: 10px;
+  }
+  .not-found {
+    padding: 75px 25px;
+  }
+  .not-found h1 {
+    font-size: 46px;
+  }
+  .journal-card {
+    padding: 23px;
+  }
+  .breadcrumbs {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+  .header .nav {
+    gap: 20px;
+  }
+}

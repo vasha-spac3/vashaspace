@@ -1,0 +1,63 @@
+name: Validate and deploy GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /
+      VITE_PUBLIC_INDEXING: ${{ vars.PUBLIC_INDEXING || 'false' }}
+      VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Audit known dependency vulnerabilities
+        run: pnpm audit --audit-level=high
+      - name: Check source for credentials and insecure URLs
+        run: pnpm security:check
+      - name: Lint and unit tests
+        run: pnpm lint && pnpm test
+      - name: Typecheck and prerender production HTML
+        run: pnpm build
+      - name: Validate SEO and generated internal links
+        run: pnpm seo:validate
+      - name: Scan generated frontend for credential patterns
+        run: node scripts/security-check.mjs --dist
+      - name: Install browser test runtime
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Desktop and mobile browser tests
+        run: pnpm test:e2e
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy validated artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

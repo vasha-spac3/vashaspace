@@ -14,7 +14,8 @@ jobs:
     timeout-minutes: 20
     env:
       VITE_BASE_PATH: /
-      VITE_PUBLIC_INDEXING: ${{ vars.PUBLIC_INDEXING || 'false' }}
+      # Publish informational pages; release mode excludes fictional listings.
+      VITE_PUBLIC_INDEXING: ${{ vars.PUBLIC_INDEXING || 'true' }}
       VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID || '' }}
     steps:
       - uses: actions/checkout@v4

@@ -6,7 +6,9 @@ Prepared for the domain confirmed by the signed-in Truehost account: **vashaspac
 
 ## Current observed state
 
-On 2 December 2026, the signed-in Truehost account listed the exact domain as active. Its DNS Manager showed **No Data Available** (no zones). The Nameservers panel reported an error retrieving nameservers. Public Google DNS queries returned NXDOMAIN for the apex and www. These observations establish an unresolved delegation/zone setup, not a failed purchase. No DNS records, nameservers, email settings or certificate settings were changed. There is no verified live Pages deployment or custom-domain TLS certificate yet.
+The approved application is published and the GitHub Pages build/deploy workflow passed. The custom domain is saved in Pages settings. Truehost DNS zone 203151 now contains the four approved apex A records, the www CNAME and the actual GitHub ownership TXT record. The initial parking A record was replaced; SOA/NS records were preserved, and no email record was removed.
+
+Truehost reports errors retrieving and updating registrar nameservers. The attempted delegation to ns1.cloudoon.com, ns2.cloudoon.net and ns3.cloudoon.org did not succeed. Public DNS remains NXDOMAIN; TLS and live-site checks are blocked. Ask Truehost support to fix registrar delegation to the existing zone, then complete ownership verification and enable Enforce HTTPS once GitHub provisions the certificate.
 
 ## Local preparation
 
@@ -26,16 +28,15 @@ pnpm test:e2e
 
 Vite defaults to `/`, suitable for the custom apex domain. Public pages have actual `route/index.html` entry points, so refreshes need no rewrite. `/explore/`, `/tenant/`, `/landlord/` and `/admin/` have noindex application shells; deeper private URLs can load the application from `404.html`, although GitHub correctly returns HTTP 404 for an ungenerated path. These portals are public local prototypes, not secure accounts. Unknown public routes remain real 404s. To demonstrate under a repository subpath instead, set `VITE_BASE_PATH=/vashaspace/` consistently at build time; the custom-domain build uses `/`.
 
-## Repository and push commands — run only after approval
+## Repository and future push commands
 
-The empty public repository already exists. Public visibility permits GitHub Free Pages for this non-commercial prototype.
+The application is already published; local main tracks origin/main. Public visibility permits GitHub Free Pages for this non-commercial prototype.
 
 ```powershell
-git remote add origin https://github.com/vasha-spac3/vashaspace.git
+git remote -v
 git add .
-git commit -m "Build VashaSpace property discovery and prerendered SEO platform"
-git branch -M main
-git push -u origin main
+git commit -m "Describe the approved change"
+git push origin main
 ```
 
 If origin already exists, inspect `git remote -v` and use `git remote set-url origin https://github.com/vasha-spac3/vashaspace.git` only when necessary. Configure your own Git commit identity before committing. Authenticate through GitHub CLI or Git Credential Manager; never paste a token into the remote URL, repository or chat. A push to main triggers the prepared deployment workflow, so approval to push must account for that automatic deployment.
@@ -44,7 +45,7 @@ If origin already exists, inspect `git remote -v` and use `git remote set-url or
 
 `.github/workflows/deploy.yml` uses the lockfile, credential scan, dependency audit, lint, unit tests, strict TypeScript build, SEO validation and desktop/mobile browser checks before uploading `dist/`. It uses official Pages actions, a single concurrency group and separate least-privilege deployment permissions. No private certificate material or backend secret is used.
 
-After approval, select repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. In **Settings → Environments → github-pages**, optionally require a reviewer before a production deployment. Use **Actions → Validate and deploy GitHub Pages → Run workflow** for a manual run. The workflow also runs automatically on pushes to main.
+The repository is already configured with **Settings → Pages → Build and deployment → Source: GitHub Actions**. In **Settings → Environments → github-pages**, optionally require a reviewer before a production deployment. Use **Actions → Validate and deploy GitHub Pages → Run workflow** for a manual run. The workflow also runs automatically on pushes to main.
 
 The public repository variable `PUBLIC_INDEXING` controls the SEO publication mode. It is a setting, not a secret. Avoid adding private backend values to any `VITE_*` variable: these become public JavaScript. Root-level asset paths, bundled fonts, optimized images and clean route files are generated in the artifact.
 
@@ -56,11 +57,11 @@ The build includes a single-line `dist/CNAME` for portability and branch-based h
 
 ## Truehost zone prerequisites
 
-Open **Domains → Manage DNS**. The inspected account currently has no zone. Truehost documents **Add DNS Zone → Related Item: vashaspace.co.ke → Default Template → Confirm** for creating one. Creating a zone is a live change and has not been performed. Review all records a default template would create, especially web parking records and mail records, before approving it.
+Open **Domains → Manage DNS → vashaspace.co.ke** to inspect existing zone 203151. The zone was created with the approved Default template; its parking A was replaced and the approved web and ownership records were added. Do not create a duplicate zone.
 
 Truehost's documented DNS service uses `ns1.cloudoon.com`, `ns2.cloudoon.net`, `ns3.cloudoon.org`. The account's nameserver retrieval failed, so these are documented provider requirements, **not a claim about the domain's current nameservers**. Ask Truehost to resolve provisioning/retrieval errors and confirm the correct free DNS delegation. Do not replace working nameservers without reviewing the existing zone and mail dependencies. You do not need to buy web hosting or an SSL certificate. [Truehost zone instructions](https://truehost.com/support/how-to-manage-dns-zones-in-your-client-area/).
 
-## Exact web DNS plan — apply only after approval
+## Exact saved web DNS records
 
 Suggested TTL: 3600 seconds (or the provider's default).
 

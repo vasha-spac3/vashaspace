@@ -68,7 +68,9 @@ describe("rental discovery", () => {
     expect(recentlyConfirmed(seedUnits[8])).toBe(false);
   });
   it("propagates a landlord vacancy change into public search", () => {
-    const original = useStore.getState().units[0];
+    const previousUnits = useStore.getState().units;
+    const original = seedUnits[0];
+    useStore.setState({ units: [original] });
     useStore.getState().updateUnit({
       ...original,
       availability: { ...original.availability, status: "Occupied" },
@@ -78,6 +80,6 @@ describe("rental discovery", () => {
         (u) => u.id === original.id,
       ),
     ).toBe(false);
-    useStore.getState().updateUnit(original);
+    useStore.setState({ units: previousUnits });
   });
 });

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.ssr/
+artifacts/
+.env*
+!.env.example

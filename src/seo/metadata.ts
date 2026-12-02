@@ -19,6 +19,14 @@ const organization = {
   "@id": `${site.origin}/#organization`,
   name: "VashaSpace",
   url: site.origin,
+  description:
+    "Naivasha rental discovery and practical neighbourhood and renting guides.",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Building listing enquiries",
+    telephone: "+254728239324",
+    url: "https://wa.me/254728239324",
+  },
 };
 const website = {
   "@type": "WebSite",
@@ -114,9 +122,9 @@ export function getMetadata(
   const property = units.find(
     (u) => propertyPath(u) === path || path === `/property/${u.id}/`,
   );
-  let title = "VashaSpace — Find your next space in Naivasha";
+  let title = "VashaSpace | Houses for Rent in Naivasha & Rental Guides";
   let description =
-    "Explore a more considered way to find a rental in Naivasha, Kenya. Compare neighbourhoods, prepare for viewings and discover VashaSpace.";
+    "Plan your Naivasha rental search with VashaSpace. Explore neighbourhood guides, bedsitter and apartment advice, viewing checklists and move-in costs.";
   let eligible = path === "/";
   let image = `${site.origin}/media/property-4-1200.webp`;
   let imageAlt =
@@ -141,6 +149,35 @@ export function getMetadata(
         { name: page.title.split(" | ")[0], path: page.path },
       ]),
     ];
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": page.kind === "guide" ? "Article" : "WebPage",
+      "@id": `${canonical(page.path)}#content`,
+      url: canonical(page.path),
+      name: page.title.split(" | ")[0],
+      ...(page.kind === "guide"
+        ? {
+            headline: page.title.split(" | ")[0],
+            author: {
+              "@type": "Organization",
+              name: "VashaSpace",
+              url: site.origin,
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "VashaSpace",
+              url: site.origin,
+            },
+            mainEntityOfPage: canonical(page.path),
+          }
+        : {}),
+      description: page.description,
+      inLanguage: "en-KE",
+      about: { "@type": "Place", name: "Naivasha, Kenya" },
+      ...(page.sources
+        ? { citation: page.sources.map((source) => source.url) }
+        : {}),
+    });
   }
   if (property) {
     path = propertyPath(property);

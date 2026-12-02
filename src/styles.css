@@ -118,6 +118,38 @@ textarea {
   min-height: 120px;
   resize: vertical;
 }
+.rental-intro h2 {
+  max-width: 850px;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.2;
+  margin: 16px 0 22px;
+}
+.rental-intro p {
+  max-width: 850px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 18px 0;
+  color: #526148;
+}
+.rental-intro p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rental-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+.rental-topic-links a {
+  border: 1px solid #dce2d4;
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-size: 12px;
+}
+.rental-topic-links a:hover {
+  background: #eef2e7;
+}
 .development-strip {
   display: flex;
   flex-wrap: wrap;

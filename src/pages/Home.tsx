@@ -155,10 +155,53 @@ export default function Home() {
               <Check size={13} /> Neighbourhoods you can explore
             </span>
             <span className="demo-text">
-              An interactive demo. All properties are samples.
+              {units.length === 0
+                ? "Building listings are being collected. Explore our rental guides below."
+                : "An interactive demo. All properties are samples."}
             </span>
           </div>
         </div>
+        <section className="section rental-intro">
+          <span className="eyebrow">NAIVASHA RENTAL GUIDES</span>
+          <h2>Houses for rent in Naivasha: start with the right questions.</h2>
+          <p>
+            VashaSpace helps you plan a rental search in Naivasha, Nakuru
+            County. Compare neighbourhoods, prepare for a viewing and understand
+            move-in costs before committing to a home. The platform is in
+            development; no verified building listings are published yet.
+          </p>
+          <div className="rental-topic-links">
+            <Link to="/rent/naivasha/">Renting in Naivasha</Link>
+            <Link to="/rent/naivasha/bedsitters/">Bedsitters</Link>
+            <Link to="/rent/naivasha/one-bedroom/">One-bedroom houses</Link>
+            <Link to="/rent/naivasha/two-bedroom/">Two-bedroom houses</Link>
+            <Link to="/rent/naivasha/affordable-apartments/">
+              Apartment budgets
+            </Link>
+            <Link to="/guides/">Viewing checklists and rental guides</Link>
+          </div>
+          <p>
+            Start with our guides to{" "}
+            <Link to="/neighbourhoods/naivasha-town/">Naivasha Town</Link>,{" "}
+            <Link to="/neighbourhoods/kabati/">Kabati</Link>,{" "}
+            <Link to="/neighbourhoods/karagita/">Karagita</Link> and{" "}
+            <Link to="/neighbourhoods/south-lake/">South Lake</Link>. Geographic
+            references are linked on each neighbourhood page; confirm water,
+            transport, security and exact access directly when viewing.
+          </p>
+          <p>
+            Own or manage a building?{" "}
+            <a
+              href="https://wa.me/254728239324"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Contact VashaSpace on WhatsApp
+            </a>{" "}
+            to provide authorised photographs, location, rent and vacancy
+            details for review before publication.
+          </p>
+        </section>
         <section className="section reveal">
           <div className="section-heading">
             <div>

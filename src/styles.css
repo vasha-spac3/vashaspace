@@ -118,6 +118,32 @@ textarea {
   min-height: 120px;
   resize: vertical;
 }
+.development-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  padding: 9px 5%;
+  background: #283f30;
+  color: #fafaf7;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+.development-strip > span {
+  font-weight: 700;
+}
+.development-strip a {
+  display: inline;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.development-strip a svg {
+  display: inline-block;
+  vertical-align: middle;
+}
 .header {
   height: 88px;
   padding: 0 5%;

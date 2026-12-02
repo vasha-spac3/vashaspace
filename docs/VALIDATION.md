@@ -41,24 +41,21 @@ Portals are explicitly unsecured local prototypes, not production auth. There is
 
 The representative production-release mobile run scored performance **97 / 96 / 99** and SEO **100 / 100 / 100** for homepage, two-bedroom landing page and viewing-checklist guide respectively. LCP was **2.481 / 0.968 / 0.782 seconds**, CLS was zero. See `SEO-REPORT.md` for all conditions, accessibility scores, TBT values and caveats. These local simulated-throttling results do not establish live field INP or production network performance.
 
-## Live domain and TLS verification
+## Approved deployment checkpoint — 2 December 2026, 19:30 EAT
 
-| Check | Observed result |
-| --- | --- |
-| Truehost domain spelling/status | vashaspace.co.ke, Active |
-| Truehost DNS Manager | No zones displayed |
-| Truehost nameserver panel | Error retrieving domain nameservers |
-| Public apex A/AAAA/NS/MX/TXT/CAA | NXDOMAIN from Google DNS |
-| Public www CNAME | NXDOMAIN |
-| Apex and www TLS connection | ENOTFOUND; certificate validity/SAN could not be evaluated |
-| HTTP→HTTPS, www→apex redirects | Not verifiable while name resolution fails |
-| Live pages/sitemap/robots | Not verifiable while name resolution fails |
-| Live browser secure connection, mixed content, maps/geolocation | Pending deployment and DNS |
+- User approved source publication, Pages deployment and DNS configuration.
+- Repository: https://github.com/vasha-spac3/vashaspace (public), branch main.
+- Application commit: 8cda5ae51f5d59a4b387321006cceb0ae8725cfd. Its tree exactly matches the validated local source tree.
+- GitHub Actions run 46924425968 completed successfully: locked install, dependency audit, source scan, lint, unit tests, TypeScript/build/prerender, SEO/link checks, generated credential scan, desktop/mobile browser tests, artifact upload and Pages deployment.
+- Pages source is GitHub Actions; custom domain is vashaspace.co.ke. Prototype indexing remains disabled by default.
+- Created Truehost DNS zone 203151. Saved apex A records 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153; www CNAME vasha-spac3.github.io; and GitHub's actual generated ownership TXT record.
+- Replaced only the initial parking A address 185.113.249.232. The new zone had no MX, mail TXT, SPF, DKIM, DMARC, AAAA or CAA records; no email record was removed. Existing SOA and three provider NS records were preserved.
+- Provider zone nameservers: ns1.cloudoon.com, ns2.cloudoon.net, ns3.cloudoon.org. Truehost failed both retrieval and submission of these registrar nameservers, displaying: “An issue was encountered while updating the domain nameservers. Please contact support.” No successful delegation change is claimed.
+- Public verification at 16:29 UTC still returned NXDOMAIN for apex and www. TLS connections returned ENOTFOUND. Pages Enforce HTTPS remains disabled pending valid DNS; ownership verification remains pending.
 
-This is a **prepared deployment, not a completed live deployment**. The DNS response does not contradict the active purchase shown by Truehost; delegation/zone provisioning still needs resolution. Raw read-only results are saved in ignored `artifacts/deployment/verification.json` and can be regenerated with `node scripts/verify-deployment.mjs vashaspace.co.ke`.
+### Required provider action
 
-## Approval and manual setup remaining
+Ask Truehost support to resolve the registrar nameserver error and publish delegation for vashaspace.co.ke to ns1.cloudoon.com, ns2.cloudoon.net and ns3.cloudoon.org, using existing DNS Manager zone 203151. Preserve all records and do not buy hosting or SSL. No support message was sent by the agent.
 
-Review `DEPLOYMENT.md`, including the exact four apex A records, www CNAME, provider zone/nameserver prerequisites, email preservation and optional CAA authorization. Approve the source push and Pages deployment before execution. Approve any live zone, DNS or nameserver change separately against the visible records. Verify GitHub domain ownership with its actual generated TXT token; configure the repository Pages custom domain; then enable Enforce HTTPS when GitHub provisions its free certificate. Re-run live checks after successful DNS propagation.
+After delegation resolves, verify the domain at https://github.com/settings/pages, wait for GitHub's automatically managed certificate, enable Enforce HTTPS at https://github.com/vasha-spac3/vashaspace/settings/pages, and rerun the read-only deployment verifier plus live browser map/geolocation and nested-route checks. HTTPS, redirect, mixed-content and public-domain page checks remain blocked by provider delegation, not recorded as passed.
 
-The workflow runs on main pushes and manual dispatch, so an approved push can initiate a deployment automatically once Pages is configured. Use the `github-pages` environment's reviewer protection if an additional deployment gate is desired.

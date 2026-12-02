@@ -1,5 +1,7 @@
 # VashaSpace
 
+Current deployment status: the approved GitHub Pages workflow succeeded, and Truehost web/ownership records are saved. Public access and free HTTPS are blocked by Truehost registrar nameserver errors and NXDOMAIN. See [the deployment checkpoint](docs/VALIDATION.md) for observed results and the exact provider action. Earlier preparation instructions below remain a reference.
+
 **Find your next space.** A Naivasha-focused property discovery prototype with a map-first interface, shared local portals, and prerendered public SEO pages.
 
 ## Run

@@ -1,5 +1,7 @@
 # GitHub Pages, Truehost and free HTTPS
 
+Current deployment status: the approved GitHub Pages workflow succeeded, and Truehost web/ownership records are saved. Public access and free HTTPS are blocked by Truehost registrar nameserver errors and NXDOMAIN. See [the deployment checkpoint](VALIDATION.md) for observed results and the exact provider action. Earlier preparation instructions below remain a reference.
+
 Prepared for the domain confirmed by the signed-in Truehost account: **vashaspace.co.ke**. GitHub account: **vasha-spac3**. Repository: **https://github.com/vasha-spac3/vashaspace**. Preferred canonical origin: **https://vashaspace.co.ke**.
 
 ## Current observed state

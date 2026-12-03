@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, Heart, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 export function Wordmark() {
   return (
@@ -43,13 +43,6 @@ export default function Header() {
           <NavLink to="/guides/">Rental guides</NavLink>
         </nav>
         <div className="header-actions">
-          <Link to="/tenant" className="icon-button" aria-label="Saved spaces">
-            <Heart size={18} />
-          </Link>
-          <Link className="account-link" to="/tenant">
-            <span className="avatar">J</span>
-            <span>My space</span>
-          </Link>
           <button
             className="icon-button mobile-menu"
             aria-label="Toggle menu"

@@ -375,7 +375,6 @@ export default function Home() {
           <div>
             <Link to="/rent/naivasha/">Rent in Naivasha</Link>
             <Link to="/guides/">Rental guides</Link>
-            <Link to="/tenant">My space</Link>
             <Link to="/admin">Admin prototype</Link>
           </div>
         </div>

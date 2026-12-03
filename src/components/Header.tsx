@@ -43,7 +43,7 @@ export default function Header() {
           <NavLink to="/" end>
             Discover
           </NavLink>
-          <NavLink to="/explore">Find a space</NavLink>
+          <NavLink to="/spaces/">Find a space</NavLink>
           <Link to="/rent/naivasha/">Rentals</Link>
           <NavLink to="/guides/">Rental guides</NavLink>
         </nav>

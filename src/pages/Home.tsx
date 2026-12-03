@@ -14,6 +14,7 @@ import { useStore } from "../state/store";
 import { photo, neighbourhoods } from "../data/seed";
 import { recentlyConfirmed } from "../features/search/filter";
 import PropertyCard from "../components/PropertyCard";
+import UpcomingSpaces from "../components/UpcomingSpaces";
 import { Wordmark } from "../components/Header";
 import { asset, publicUnits, propertyPath } from "../seo/config";
 
@@ -215,24 +216,31 @@ export default function Home() {
                 Find your kind of <em>home.</em>
               </h2>
             </div>
-            <Link className="text-link" to="/explore">
+            <Link
+              className="text-link"
+              to={units.length ? "/explore" : "/spaces/"}
+            >
               Explore all spaces <ArrowUpRight size={17} />
             </Link>
           </div>
-          <div className="property-grid">
-            {units
-              .filter((u) => recentlyConfirmed(u, days))
-              .slice(0, 3)
-              .map((unit) => (
-                <PropertyCard
-                  key={unit.id}
-                  unit={unit}
-                  onSelect={(id) =>
-                    navigate(propertyPath(units.find((u) => u.id === id)!))
-                  }
-                />
-              ))}
-          </div>
+          {units.length === 0 ? (
+            <UpcomingSpaces preview />
+          ) : (
+            <div className="property-grid">
+              {units
+                .filter((u) => recentlyConfirmed(u, days))
+                .slice(0, 3)
+                .map((unit) => (
+                  <PropertyCard
+                    key={unit.id}
+                    unit={unit}
+                    onSelect={(id) =>
+                      navigate(propertyPath(units.find((u) => u.id === id)!))
+                    }
+                  />
+                ))}
+            </div>
+          )}
         </section>
         <section className="neighbourhood-section section reveal">
           <div className="section-heading">
@@ -347,7 +355,9 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section className="section fresh-section reveal">
+        <section
+          className={units.length ? "section fresh-section reveal" : "hidden"}
+        >
           <div className="section-heading">
             <div>
               <span className="eyebrow">OPEN DOORS, RECENTLY CONFIRMED.</span>

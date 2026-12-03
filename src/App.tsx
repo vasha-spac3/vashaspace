@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/Home";
+import ComingSoon from "./pages/ComingSoon";
 import Editorial from "./pages/Editorial";
 import NotFound from "./pages/NotFound";
 import { editorialPages, areaRentalAliases } from "./seo/content";
@@ -45,6 +46,7 @@ export default function App() {
       >
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/spaces/" element={<ComingSoon />} />
           <Route path="/explore/*" element={<ExploreRoute />} />
           <Route path="/properties/:slug/*" element={<Detail />} />
           <Route path="/property/:id" element={<LegacyProperty />} />

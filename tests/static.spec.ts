@@ -54,6 +54,36 @@ test.afterAll(async () => {
   await new Promise<void>((r, j) => server.close((e) => (e ? j(e) : r())));
 });
 
+test("50 upcoming spaces show supplied prices, filters and image placeholders", async ({
+  page,
+}) => {
+  await page.goto(`http://127.0.0.1:4182${base}/spaces/`);
+  await expect(page.locator(".upcoming-card")).toHaveCount(50);
+  await expect(
+    page.getByText("Image coming soon", { exact: true }),
+  ).toHaveCount(50);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex,follow",
+  );
+  for (const [name, count, price] of [
+    ["Bedsitter (17)", 17, "5,000"],
+    ["One-bedroom (17)", 17, "10,000"],
+    ["Two-bedroom (16)", 16, "18,000"],
+  ] as const) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.locator(".upcoming-card")).toHaveCount(count);
+    await expect(page.locator(".upcoming-card .price").first()).toContainText(
+      price,
+    );
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
 test("editorial sections stay separated and landlord promotion is hidden", async ({
   page,
 }, info) => {

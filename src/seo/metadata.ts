@@ -208,6 +208,13 @@ export function getMetadata(
       "Explore VashaSpace’s interactive rental map, use filters and draw an area to compare spaces in Naivasha.";
     eligible = false;
   }
+  if (path === "/spaces/") {
+    title = "Upcoming Bedsitters, 1 & 2 Bedroom Spaces | VashaSpace";
+    description =
+      "Naivasha listing previews with images and building details coming soon. Prices are planned monthly rents; availability is not confirmed.";
+    eligible = false;
+    jsonLd = [];
+  }
   for (const role of ["landlord", "tenant", "admin"])
     if (path.startsWith(`/${role}`)) {
       title = `${role === "admin" ? "Administration" : role === "landlord" ? "Landlord" : "Tenant"} Prototype Workspace | VashaSpace`;
@@ -217,7 +224,14 @@ export function getMetadata(
   if (
     !page &&
     !property &&
-    !["/", "/explore/", "/landlord/", "/tenant/", "/admin/"].includes(path)
+    ![
+      "/",
+      "/spaces/",
+      "/explore/",
+      "/landlord/",
+      "/tenant/",
+      "/admin/",
+    ].includes(path)
   ) {
     title = "Page not found | VashaSpace";
     description =

@@ -48,6 +48,7 @@ const routes = [
     )
     .map(propertyPath),
   "/explore/",
+  "/spaces/",
   "/tenant/",
   "/landlord/",
   "/admin/",

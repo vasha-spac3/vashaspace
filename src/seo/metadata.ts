@@ -126,9 +126,9 @@ export function getMetadata(
   let description =
     "Plan your Naivasha rental search with VashaSpace. Explore neighbourhood guides, bedsitter and apartment advice, viewing checklists and move-in costs.";
   let eligible = path === "/";
-  let image = `${site.origin}/media/property-4-1200.webp`;
+  let image = `${site.origin}/media/naivasha-painted-1200.webp`;
   let imageAlt =
-    "Illustrative architectural reference for VashaSpace, not a verified listing";
+    "Painted interpretation of Lake Naivasha, papyrus and acacia trees; not a property photograph";
   let type = "website";
   let jsonLd: Record<string, unknown>[] = [];
   if (path === "/")

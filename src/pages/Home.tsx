@@ -15,7 +15,7 @@ import { photo, neighbourhoods } from "../data/seed";
 import { recentlyConfirmed } from "../features/search/filter";
 import PropertyCard from "../components/PropertyCard";
 import { Wordmark } from "../components/Header";
-import { publicUnits, propertyPath } from "../seo/config";
+import { asset, publicUnits, propertyPath } from "../seo/config";
 
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
@@ -67,12 +67,17 @@ export default function Home() {
         <section className="hero">
           <OptimizedImage
             className="hero-image"
-            src={photo(4, 1200)}
+            src={asset("media/naivasha-painted-1200.webp")}
             width={1800}
-            height={1200}
+            height={1000}
             sizes="100vw"
-            srcSet={`${photo(4, 480)} 480w, ${photo(4, 800)} 800w, ${photo(4, 1200)} 1200w, ${photo(4, 1800)} 1800w`}
-            alt="Architectural reference of a contemporary home surrounded by greenery"
+            srcSet={[480, 800, 1200, 1800]
+              .map(
+                (width) =>
+                  `${asset(`media/naivasha-painted-${width}.webp`)} ${width}w`,
+              )
+              .join(", ")}
+            alt="Painted interpretation of Lake Naivasha with papyrus, acacia trees and distant hills"
             fetchPriority="high"
           />
           <div className="hero-shade" />
@@ -82,7 +87,7 @@ export default function Home() {
             </span>
             <h1>
               A new place.
-              <br />A new <em>possibility.</em>
+              <br />A Naivasha <em>beginning.</em>
             </h1>
             <p>
               Find a space that feels like you.
@@ -100,7 +105,7 @@ export default function Home() {
             </span>
           </div>
           <span className="hero-caption">
-            Architectural reference photography · Sample platform
+            Naivasha-inspired illustration · AI-generated artwork
           </span>
         </section>
         <div className="search-wrap">
@@ -381,7 +386,8 @@ export default function Home() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} VashaSpace</span>
           <span>
-            Sample listings · Approximate locations · Unsplash photography
+            Naivasha-inspired artwork · Reference photos are not property
+            listings
           </span>
           <span>NAIVASHA, KENYA ↗</span>
         </div>

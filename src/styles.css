@@ -9,17 +9,20 @@
   height: 100%;
 }
 @theme {
-  --color-forest: #244d3d;
-  --color-cream: #f6f5f0;
+  --color-forest: #294c3c;
+  --color-cream: #f5f1e7;
   --font-sans: "DM Sans Variable", sans-serif;
 }
 :root {
   font-family: "DM Sans Variable", sans-serif;
   color: #252b25;
-  background: #fafaf7;
+  background: #f5f1e7;
   font-synthesis: none;
   font-weight: 400;
-  --green: #244d3d;
+  --green: #294c3c;
+  --lake: #789b9a;
+  --papyrus: #b7a36b;
+  --clay: #b97555;
   --muted: #7b8178;
   --border: #e2e5dc;
 }
@@ -2881,5 +2884,94 @@ td .text-link {
   }
   .show-list .sheet-handle {
     margin-top: 0;
+  }
+}
+/* Naivasha: warm plaster, quiet lake ripples and fine papyrus lines. */
+.header {
+  background: #f5f1e7;
+  border-bottom-color: #dedbcf;
+}
+.development-strip {
+  background: #294c3c;
+}
+.hero {
+  border-radius: 5px 5px 36px 5px;
+}
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-position: 60% center;
+}
+.hero-shade {
+  background:
+    linear-gradient(90deg, #142c28b8, #18362c35 72%),
+    linear-gradient(0deg, #18362c45, transparent 60%);
+}
+.hero h1 {
+  font-size: clamp(44px, 5.2vw, 72px);
+}
+.hero h1 em {
+  color: #e8dfba;
+}
+.rental-intro {
+  position: relative;
+  border-bottom: 1px solid #c7d2c7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' viewBox='0 0 240 36'%3E%3Cpath d='M0 12Q30 0 60 12T120 12T180 12T240 12M0 24Q30 12 60 24T120 24T180 24T240 24' fill='none' stroke='%23789b9a' stroke-opacity='.22'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  padding-bottom: 65px;
+}
+.rental-topic-links a {
+  background: #fbf8f0;
+  border-color: #d5d9ca;
+}
+.rental-topic-links a:hover {
+  background: #e9eddf;
+}
+.neighbourhood-section {
+  background-color: #e9eddf;
+}
+.eyebrow:not(.light) {
+  color: #586b47;
+}
+.editorial-aside {
+  background-color: #e9eddf;
+  border-color: #d5dbc9;
+}
+.journal-card {
+  background-color: #fbf8f0;
+  border-color: #dedbcf;
+}
+.editorial-hero {
+  border-bottom-color: #c5d1c8;
+}
+.editorial-sources {
+  border-top-color: #b7a36b;
+}
+.editorial-footer,
+footer {
+  background-color: #ece6d6;
+}
+.editorial-aside::after {
+  content: "";
+  display: block;
+  height: 35px;
+  flex: 0 0 35px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='35' viewBox='0 0 180 35'%3E%3Cg fill='none' stroke='%23758b68' stroke-opacity='.45' stroke-width='1'%3E%3Cpath d='M20 35Q18 18 24 8M56 35Q54 15 58 3M92 35Q88 18 96 10M130 35Q126 15 132 5M165 35Q163 20 170 12M13 12L24 8 32 14M46 8L58 3 68 9M85 15L96 10 104 17M121 10L132 5 141 12M159 17L170 12 177 19'/%3E%3C/g%3E%3C/svg%3E")
+    left bottom / 180px 35px repeat-x;
+}
+.footer-bottom {
+  border-top-color: #c7c9b8;
+}
+@media (max-width: 760px) {
+  .hero {
+    border-radius: 0 0 24px 0;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 10.8vw, 58px);
+    letter-spacing: -2.5px;
+  }
+  .hero-image {
+    object-position: 60% center;
   }
 }

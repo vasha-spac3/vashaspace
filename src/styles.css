@@ -2886,6 +2886,54 @@ td .text-link {
     margin-top: 0;
   }
 }
+/* Approved VS identity, sized for navigation and footer. */
+.wordmark {
+  gap: 11px;
+  letter-spacing: normal;
+  flex-shrink: 0;
+}
+.wordmark .vs-monogram {
+  width: 54px;
+  height: 44px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.wordmark > .brand-type {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #294c3c;
+}
+.brand-type > span {
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+.brand-type > small {
+  font-size: 8px;
+  font-weight: 550;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  .wordmark {
+    gap: 8px;
+  }
+  .wordmark .vs-monogram {
+    width: 42px;
+    height: 36px;
+  }
+  .brand-type > span {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+  .brand-type > small {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+}
 /* Naivasha: warm plaster, quiet lake ripples and fine papyrus lines. */
 .header {
   background: #f5f1e7;

@@ -19,6 +19,7 @@ const organization = {
   "@id": `${site.origin}/#organization`,
   name: "VashaSpace",
   url: site.origin,
+  logo: `${site.origin}/brand/vs-mark-512.png`,
   description:
     "Naivasha rental discovery and practical neighbourhood and renting guides.",
   contactPoint: {

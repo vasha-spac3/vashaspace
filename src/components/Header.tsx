@@ -1,16 +1,21 @@
 import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { asset } from "../seo/config";
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="VashaSpace home">
-      <span className="brand-icon">
-        <i />
-        <i />
-        <i />
+      <img
+        className="vs-monogram"
+        src={asset("brand/vs-mark.svg")}
+        width={54}
+        height={44}
+        alt=""
+      />
+      <span className="brand-type">
+        <span>VASHASPACE</span>
+        <small>NAIVASHA</small>
       </span>
-      vasha<span>space</span>
-      <sup>®</sup>
     </Link>
   );
 }

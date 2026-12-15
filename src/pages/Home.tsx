@@ -63,9 +63,9 @@ export default function Home() {
     };
   }, []);
   return (
-    <div ref={root}>
+    <div ref={root} className="home-page">
       <main>
-        <section className="hero">
+        <section className="hero reference-hero">
           <OptimizedImage
             className="hero-image"
             src={asset("media/naivasha-painted-1200.webp")}
@@ -82,6 +82,64 @@ export default function Home() {
             fetchPriority="high"
           />
           <div className="hero-shade" />
+          <div className="search-wrap">
+            <form
+              className="home-search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                navigate(
+                  `/explore?neighbourhood=${encodeURIComponent(area)}&type=${type}`,
+                );
+              }}
+            >
+              <div className="search-intro">
+                <span className="small-label">YOUR NEXT CHAPTER</span>
+                <strong>Where feels like home?</strong>
+              </div>
+              <label>
+                <span>LOCATION</span>
+                <select
+                  aria-label="Search neighbourhood"
+                  value={area}
+                  onChange={(e) => setArea(e.target.value)}
+                >
+                  <option value="">All of Naivasha</option>
+                  {neighbourhoods.map((n) => (
+                    <option key={n.name}>{n.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>PROPERTY TYPE</span>
+                <select
+                  aria-label="Search property type"
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                >
+                  <option value="">Any space</option>
+                  <option>Apartment</option>
+                  <option>House</option>
+                  <option>Studio</option>
+                </select>
+              </label>
+              <button className="button primary">
+                <Search size={17} /> Find my space <ArrowUpRight size={16} />
+              </button>
+            </form>
+            <div className="search-foot">
+              <span>
+                <Check size={13} /> Availability you can see
+              </span>
+              <span>
+                <Check size={13} /> Neighbourhoods you can explore
+              </span>
+              <span className="demo-text">
+                {units.length === 0
+                  ? "Building listings are being collected. Explore our rental guides below."
+                  : "An interactive demo. All properties are samples."}
+              </span>
+            </div>
+          </div>
           <div className="hero-copy">
             <span className="eyebrow light">
               <i /> ROOTED IN NAIVASHA. MADE FOR YOU.
@@ -109,64 +167,6 @@ export default function Home() {
             Naivasha-inspired illustration · AI-generated artwork
           </span>
         </section>
-        <div className="search-wrap">
-          <form
-            className="home-search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate(
-                `/explore?neighbourhood=${encodeURIComponent(area)}&type=${type}`,
-              );
-            }}
-          >
-            <div className="search-intro">
-              <span className="small-label">YOUR NEXT CHAPTER</span>
-              <strong>Where feels like home?</strong>
-            </div>
-            <label>
-              <span>LOCATION</span>
-              <select
-                aria-label="Search neighbourhood"
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
-              >
-                <option value="">All of Naivasha</option>
-                {neighbourhoods.map((n) => (
-                  <option key={n.name}>{n.name}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>PROPERTY TYPE</span>
-              <select
-                aria-label="Search property type"
-                value={type}
-                onChange={(e) => setType(e.target.value)}
-              >
-                <option value="">Any space</option>
-                <option>Apartment</option>
-                <option>House</option>
-                <option>Studio</option>
-              </select>
-            </label>
-            <button className="button primary">
-              <Search size={17} /> Find my space <ArrowUpRight size={16} />
-            </button>
-          </form>
-          <div className="search-foot">
-            <span>
-              <Check size={13} /> Availability you can see
-            </span>
-            <span>
-              <Check size={13} /> Neighbourhoods you can explore
-            </span>
-            <span className="demo-text">
-              {units.length === 0
-                ? "Building listings are being collected. Explore our rental guides below."
-                : "An interactive demo. All properties are samples."}
-            </span>
-          </div>
-        </div>
         <section className="section rental-intro">
           <span className="eyebrow">NAIVASHA RENTAL GUIDES</span>
           <h2>Houses for rent in Naivasha: start with the right questions.</h2>

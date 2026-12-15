@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { asset } from "../seo/config";
@@ -21,8 +21,13 @@ export function Wordmark() {
 }
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
   return (
-    <>
+    <div
+      className={
+        pathname === "/" ? "site-masthead home-masthead" : "site-masthead"
+      }
+    >
       <div className="development-strip">
         <span>In development</span>
         <a
@@ -51,12 +56,13 @@ export default function Header() {
           <button
             className="icon-button mobile-menu"
             aria-label="Toggle menu"
+            aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </header>
-    </>
+    </div>
   );
 }

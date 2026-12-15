@@ -54,6 +54,41 @@ test.afterAll(async () => {
   await new Promise<void>((r, j) => server.close((e) => (e ? j(e) : r())));
 });
 
+test("reference hero keeps navigation, search and headline separated", async ({
+  page,
+}, info) => {
+  const widths =
+    info.project.name === "mobile" ? [360, 390, 760] : [1024, 1440];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(`http://127.0.0.1:4182${base}/`);
+    const header = await page.locator(".header").boundingBox();
+    const search = await page.locator(".home-search").boundingBox();
+    const headline = await page.locator(".reference-hero h1").boundingBox();
+    const hero = await page.locator(".reference-hero").boundingBox();
+    expect(search!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    expect(headline!.y).toBeGreaterThan(search!.y + search!.height);
+    expect(headline!.y + headline!.height).toBeLessThan(hero!.y + hero!.height);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await expect(page.locator(".hero-image")).toHaveJSProperty(
+      "complete",
+      true,
+    );
+    expect(
+      await page
+        .locator(".hero-image")
+        .evaluate((image) => (image as HTMLImageElement).naturalWidth),
+    ).toBeGreaterThan(0);
+  }
+  await page.screenshot({
+    path: `test-results/${info.project.name}-reference-hero.png`,
+  });
+});
+
 test("50 upcoming spaces show supplied prices, filters and image placeholders", async ({
   page,
 }) => {

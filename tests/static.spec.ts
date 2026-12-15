@@ -74,6 +74,23 @@ test("reference hero keeps navigation, search and headline separated", async ({
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    expect(
+      await page
+        .locator(".home-page > main")
+        .evaluate((element) => getComputedStyle(element).backgroundColor),
+    ).toBe("rgb(11, 12, 11)");
+    expect(
+      await page
+        .locator(".rental-intro")
+        .evaluate((element) => getComputedStyle(element).backgroundImage),
+    ).not.toBe("none");
+    expect(
+      await page
+        .locator(".neighbourhood-section")
+        .evaluate(
+          (element) => getComputedStyle(element, "::after").backgroundImage,
+        ),
+    ).not.toBe("none");
     await expect(page.locator(".hero-image")).toHaveJSProperty(
       "complete",
       true,

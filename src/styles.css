@@ -3335,3 +3335,312 @@ footer {
     text-align: right;
   }
 }
+/* Cohesive dark homepage; retain the Naivasha ripple and papyrus motifs. */
+.home-page {
+  --home-bg: #0b0c0b;
+  --home-panel: #151815;
+  --home-line: #343c33;
+  --home-text: #f5f1e7;
+  --home-muted: #bac3b5;
+  color: var(--home-text);
+  background: var(--home-bg);
+}
+.home-page > main {
+  background: var(--home-bg);
+}
+.home-page .section {
+  padding-top: 82px;
+}
+.home-page h2,
+.home-page h3 {
+  color: var(--home-text);
+  letter-spacing: -0.045em;
+}
+.home-page .section-heading h2,
+.home-page .map-story-copy h2 {
+  font-size: clamp(30px, 3.5vw, 52px);
+  font-weight: 650;
+  line-height: 1.08;
+}
+.home-page h2 em {
+  font-family: inherit;
+  font-style: normal;
+}
+.home-page .eyebrow:not(.light),
+.home-page .small-label {
+  color: #c0cda9;
+}
+.home-page .section-heading p,
+.home-page .prototype-copy,
+.home-page .rental-intro p {
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.home-page .rental-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 70px;
+  padding-bottom: 62px;
+  border-bottom-color: var(--home-line);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' viewBox='0 0 240 36'%3E%3Cpath d='M0 12Q30 0 60 12T120 12T180 12T240 12M0 24Q30 12 60 24T120 24T180 24T240 24' fill='none' stroke='%23789b9a' stroke-opacity='.4'/%3E%3C/svg%3E");
+}
+.home-page .rental-intro > .eyebrow,
+.home-page .rental-intro > h2,
+.home-page .rental-intro > p:first-of-type {
+  grid-column: 1;
+}
+.home-page .rental-intro > h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 650;
+  line-height: 1.13;
+}
+.home-page .rental-topic-links {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-content: start;
+  align-items: start;
+  margin: 20px 0;
+}
+.home-page .rental-topic-links a {
+  background: #1b211b;
+  border-color: #3c4838;
+  color: #e6eddc;
+  padding: 13px 18px;
+  font-size: 12px;
+}
+.home-page .rental-topic-links a:hover {
+  background: #294c3c;
+  border-color: #91a27a;
+}
+.home-page .rental-intro > p:nth-of-type(n + 2) {
+  grid-column: 1 / -1;
+  max-width: 100%;
+  margin-top: 12px;
+}
+.home-page .text-link {
+  color: #eef1e8;
+  border-color: #7f9276;
+  font-size: 13px;
+}
+.home-page .property-grid {
+  gap: 25px;
+}
+.home-page .property-card {
+  background: var(--home-panel);
+  border: 1px solid var(--home-line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.home-page .property-card.selected {
+  border-color: #b7c6a0;
+}
+.home-page .card-body {
+  padding: 23px;
+}
+.home-page .price {
+  color: var(--home-text);
+  font-size: 24px;
+}
+.home-page .price small {
+  color: var(--home-muted);
+  font-size: 11px;
+}
+.home-page .card-title {
+  color: var(--home-text);
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.home-page .location,
+.home-page .specs,
+.home-page .upcoming-status {
+  color: var(--home-muted);
+}
+.home-page .specs,
+.home-page .upcoming-status {
+  border-color: var(--home-line);
+}
+.home-page .upcoming-image {
+  background-color: #1c271f;
+  color: #c0cda9;
+  border-bottom-color: var(--home-line);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='110'%3E%3Cg fill='none' stroke='%23789b9a' stroke-opacity='.13'%3E%3Cpath d='M0 70Q30 50 60 70T120 70M0 86Q30 66 60 86T120 86'/%3E%3C/g%3E%3C/svg%3E");
+}
+.home-page .upcoming-image svg {
+  width: 40px;
+  height: 40px;
+}
+.home-page .upcoming-image span {
+  font-size: 14px;
+}
+.home-page .neighbourhood-section {
+  background: transparent;
+  padding-bottom: 70px;
+  position: relative;
+}
+.home-page .neighbourhood-section::after {
+  content: "";
+  display: block;
+  height: 35px;
+  margin-top: 50px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='35'%3E%3Cg fill='none' stroke='%23b7a36b' stroke-opacity='.35'%3E%3Cpath d='M20 35Q18 18 24 8M56 35Q54 15 58 3M92 35Q88 18 96 10M130 35Q126 15 132 5M165 35Q163 20 170 12M13 12L24 8 32 14M46 8L58 3 68 9M85 15L96 10 104 17M121 10L132 5 141 12M159 17L170 12 177 19'/%3E%3C/g%3E%3C/svg%3E")
+    left bottom repeat-x;
+}
+.home-page .neighbourhood-grid {
+  gap: 22px;
+}
+.home-page .neighbourhood-card {
+  border-radius: 16px;
+  border: 1px solid var(--home-line);
+}
+.home-page .neighbourhood-card h3,
+.home-page .neighbourhood-card p {
+  color: #fff;
+}
+.home-page .map-story {
+  margin-top: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--home-panel);
+  border: 1px solid var(--home-line);
+}
+.home-page .map-story-copy {
+  background: var(--home-panel);
+  padding: clamp(30px, 4vw, 65px);
+}
+.home-page .map-story-copy p,
+.home-page .map-benefit,
+.home-page .map-benefit small {
+  color: var(--home-muted);
+}
+.home-page .map-benefit {
+  border-top-color: var(--home-line);
+}
+.home-page .map-story-art {
+  background: #22372e;
+}
+.home-page .map-grid {
+  opacity: 0.24;
+}
+.home-page .lake-shape {
+  background: #547978;
+  color: #f0f4e9;
+}
+.home-page .town-label {
+  color: #d2dcc5;
+}
+.home-page .preview-label {
+  background: #f5f1e7;
+  color: #18382a;
+}
+.home-page .button.primary {
+  background: #e4ebd5;
+  color: #142b20;
+  border-color: #e4ebd5;
+}
+.home-page .reference-hero .button.primary {
+  background: #151615;
+  color: white;
+  border-color: #151615;
+}
+.home-page .steps {
+  gap: 22px;
+}
+.home-page .steps > div {
+  border: 1px solid var(--home-line);
+  border-radius: 16px;
+  padding: 28px;
+  background: var(--home-panel);
+}
+.home-page .steps > div > span {
+  color: #c0cda9;
+}
+.home-page .steps h3 {
+  font-size: 25px;
+  margin-top: 28px;
+}
+.home-page .steps p {
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.home-page .confirmation-note {
+  color: var(--home-muted);
+}
+.home-page footer {
+  margin-top: 84px;
+  padding-top: 55px;
+  background: #151815;
+  border-top: 1px solid var(--home-line);
+}
+.home-page footer .vs-monogram {
+  filter: brightness(0) invert(1);
+}
+.home-page footer .wordmark > .brand-type {
+  color: var(--home-text);
+}
+.home-page .footer-top p,
+.home-page .footer-bottom {
+  color: var(--home-muted);
+}
+.home-page .footer-top > div {
+  color: var(--home-text);
+  font-size: 12px;
+}
+.home-page .footer-bottom {
+  border-color: var(--home-line);
+}
+@media (max-width: 1000px) {
+  .home-page .rental-intro {
+    column-gap: 35px;
+  }
+  .home-page .card-body {
+    padding: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .home-page .section {
+    padding-top: 56px;
+  }
+  .home-page .rental-intro {
+    display: block;
+    padding-bottom: 45px;
+  }
+  .home-page .section-heading {
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .home-page .section-heading h2,
+  .home-page .map-story-copy h2 {
+    font-size: 33px;
+  }
+  .home-page .rental-topic-links {
+    margin-block: 25px;
+  }
+  .home-page .property-grid {
+    gap: 22px;
+  }
+  .home-page .neighbourhood-grid {
+    gap: 14px;
+  }
+  .home-page .neighbourhood-section {
+    padding-bottom: 40px;
+  }
+  .home-page .map-story {
+    margin-inline: 6%;
+  }
+  .home-page .map-story-copy {
+    padding: 30px 24px;
+  }
+  .home-page .steps > div {
+    padding: 24px;
+  }
+  .home-page .steps h3 {
+    margin-top: 20px;
+  }
+  .home-page footer {
+    margin-top: 56px;
+  }
+}

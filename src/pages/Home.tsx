@@ -286,9 +286,9 @@ export default function Home() {
               <br />
               NAIVASHA
             </span>
-            <span className="preview-label pl1">KSh 18,500</span>
-            <span className="preview-label pl2">KSh 12,000</span>
-            <span className="preview-label pl3">KSh 24,000</span>
+            <span className="preview-label pl1">KSh 5,000</span>
+            <span className="preview-label pl2">KSh 10,000</span>
+            <span className="preview-label pl3">KSh 18,000</span>
             <span className="town-label">NAIVASHA</span>
             <Link to="/explore" className="button primary">
               Open interactive map <ArrowUpRight size={16} />

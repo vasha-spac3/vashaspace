@@ -179,7 +179,7 @@ test("50 upcoming spaces show supplied prices, filters and image placeholders", 
   await page.goto(`http://127.0.0.1:4182${base}/spaces/`);
   await expect(page.locator(".upcoming-card")).toHaveCount(50);
   await expect(
-    page.getByText("Image coming soon", { exact: true }),
+    page.getByText("Illustrative image", { exact: true }),
   ).toHaveCount(50);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
@@ -195,6 +195,12 @@ test("50 upcoming spaces show supplied prices, filters and image placeholders", 
     await expect(page.locator(".upcoming-card .price").first()).toContainText(
       price,
     );
+    const image = page.locator(".upcoming-card img").first();
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute("alt", /Illustrative .* interior/);
+    await expect
+      .poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
   }
   expect(
     await page.evaluate(

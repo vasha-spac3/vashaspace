@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { BedDouble, ImageIcon } from "lucide-react";
+import { BedDouble } from "lucide-react";
+import { asset } from "../seo/config";
 
 const categories = [
-  { label: "Bedsitter", beds: 0, rent: 5000 },
-  { label: "One-bedroom", beds: 1, rent: 10000 },
-  { label: "Two-bedroom", beds: 2, rent: 18000 },
+  { label: "Bedsitter", beds: 0, rent: 5000, image: "bedsitter" },
+  { label: "One-bedroom", beds: 1, rent: 10000, image: "one-bedroom" },
+  { label: "Two-bedroom", beds: 2, rent: 18000, image: "two-bedroom" },
 ];
 export const upcomingSpaces = Array.from({ length: 50 }, (_, index) => ({
   ...categories[index % 3],
@@ -24,8 +25,9 @@ export default function UpcomingSpaces({
   return (
     <div className="upcoming-spaces">
       <p className="prototype-copy">
-        Listing previews · Photos and building details are being added. Prices
-        shown are planned monthly rents; availability is not confirmed.
+        Listing previews · Images are illustrative placeholders. Actual photos
+        and building details are being added. Prices shown are planned monthly
+        rents; availability is not confirmed.
       </p>
       {!preview && (
         <div className="upcoming-filters" aria-label="Filter listing previews">
@@ -56,9 +58,27 @@ export default function UpcomingSpaces({
       <div className="property-grid upcoming-grid">
         {(preview ? spaces.slice(0, 6) : spaces).map((space) => (
           <article className="property-card upcoming-card" key={space.id}>
-            <div className="upcoming-image">
-              <ImageIcon size={32} strokeWidth={1} aria-hidden="true" />
-              <span>Image coming soon</span>
+            <div className="upcoming-image has-placeholder-image">
+              <img
+                src={asset(`media/placeholder-${space.image}-800.webp`)}
+                srcSet={[480, 800, 1200]
+                  .map(
+                    (width) =>
+                      `${asset(`media/placeholder-${space.image}-${width}.webp`)} ${width}w`,
+                  )
+                  .join(", ")}
+                sizes={
+                  preview
+                    ? "(max-width:760px) 88vw, 44vw"
+                    : "(max-width:760px) 90vw, 33vw"
+                }
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                alt={`Illustrative ${space.label.toLowerCase()} interior; actual property photos coming soon`}
+              />
+              <span>Illustrative image</span>
             </div>
             <div className="card-body">
               <div className="price">

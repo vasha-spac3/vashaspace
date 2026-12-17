@@ -1,0 +1,1142 @@
+/* Design and native scroll choreography adapted from the user-supplied Noma-Stays. */
+.home-page.noma-landing {
+  --paper: #f7f4eb;
+  --ink: #23251d;
+  --sun: #ffdb72;
+  --edge: 4.6vw;
+  --home-bg: var(--paper);
+  --home-panel: var(--paper);
+  --home-text: var(--ink);
+  --home-muted: #606459;
+  --home-line: #d9d9cd;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  font-family: Arial, sans-serif;
+  overflow: clip;
+}
+.home-page.noma-landing > main {
+  background: var(--paper);
+  padding: 0;
+}
+.home-masthead .header {
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 24px 4.6vw;
+  height: 104px;
+}
+.home-masthead .header .nav {
+  gap: 32px;
+}
+.home-masthead .header .nav a {
+  font:
+    500 14px Arial,
+    sans-serif;
+}
+.home-page.noma-landing h2 {
+  font:
+    500 clamp(48px, 6.5vw, 110px)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.home-page.noma-landing h2 em {
+  font:
+    italic 1.1em/1 "Times New Roman",
+    serif;
+  letter-spacing: -0.06em;
+}
+.home-page.noma-landing .eyebrow {
+  font:
+    500 11px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.17em;
+  color: #687246;
+}
+.home-page.noma-landing .eyebrow.light {
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.landing-sun {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--sun) 0deg 6deg,
+    transparent 6deg 18deg
+  );
+  mask: radial-gradient(circle, transparent 29%, black 30%);
+  animation: landing-spin 40s linear infinite;
+}
+@keyframes landing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.landing-journey {
+  height: auto;
+  position: relative;
+}
+.landing-pin {
+  position: relative;
+  background: #ffdf89;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+.landing-hero {
+  order: -1;
+}
+.home-page.noma-landing .landing-hero {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  width: 100%;
+  height: calc(100svh - 36px);
+  min-height: 700px;
+  border-radius: 0;
+  background: #24302c;
+  overflow: hidden;
+  color: var(--paper);
+}
+.home-page.noma-landing .landing-hero .hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+}
+.home-page.noma-landing .landing-hero .hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, #0c110b82, transparent 85%),
+    linear-gradient(
+      180deg,
+      #0c110b59,
+      transparent 25%,
+      transparent 65%,
+      #070d08c4
+    );
+}
+.home-page.noma-landing .landing-hero .hero-copy {
+  position: absolute;
+  top: 48%;
+  bottom: auto;
+  left: var(--edge);
+  right: var(--edge);
+  transform: translateY(-50%);
+  max-width: none;
+  padding: 0;
+}
+.home-page.noma-landing .landing-hero h1 {
+  font:
+    500 clamp(80px, 9vw, 170px)/0.94 Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin: 26px 0 24px;
+  max-width: none;
+}
+.landing-hero h1 > span {
+  display: block;
+}
+.home-page.noma-landing .landing-hero h1 em {
+  display: block;
+  font:
+    italic 0.77em/1.08 "Times New Roman",
+    serif;
+  color: var(--paper);
+  letter-spacing: -0.065em;
+}
+.home-page.noma-landing .landing-hero .hero-copy > p {
+  font:
+    16px/1.6 Arial,
+    sans-serif;
+  max-width: 40ch;
+  margin: 0 0 26px;
+  color: var(--paper);
+}
+.landing-find {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: var(--sun);
+  color: #191f13;
+  font:
+    600 16px Arial,
+    sans-serif;
+  padding: 19px 30px;
+  border-radius: 60px;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+.landing-find:hover {
+  background: var(--paper);
+  transform: translateY(-3px);
+}
+.landing-rail {
+  position: absolute;
+  bottom: 4.5vh;
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  border-top: 1px solid #ffffff61;
+  padding-top: 24px;
+}
+.landing-rail > div {
+  display: grid;
+  gap: 10px;
+}
+.landing-rail > div > span {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+.landing-rail strong {
+  font:
+    normal 24px/1.1 Georgia,
+    serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.landing-art-credit {
+  max-width: 220px;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.landing-scroll {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+}
+.landing-scroll > span {
+  width: 18px;
+  height: 29px;
+  border: 1px solid;
+  border-radius: 10px;
+  display: grid;
+  justify-content: center;
+}
+.landing-scroll > span:before {
+  content: "";
+  width: 2px;
+  height: 6px;
+  margin-top: 5px;
+  background: currentColor;
+  animation: landing-cue 1.65s infinite;
+}
+@keyframes landing-cue {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.landing-destinations {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 38px 0;
+  color: var(--ink);
+  text-align: center;
+}
+.home-page.noma-landing .landing-destinations h2 {
+  font-size: clamp(44px, 7.5vw, 120px);
+}
+.landing-deck {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.8vw;
+  width: 100%;
+  perspective: 1600px;
+}
+.landing-postcard {
+  width: 27vw;
+  height: min(55svh, 37vw);
+  border-radius: 9px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #263328;
+  box-shadow: 0 20px 34px -14px #5429064d;
+  color: white;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 28px;
+}
+.landing-postcard img,
+.landing-postcard:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.7s;
+}
+.landing-postcard:before {
+  content: "";
+  background: linear-gradient(transparent 35%, #0c100ad4);
+  z-index: -1;
+}
+.landing-postcard span {
+  font:
+    normal clamp(25px, 3.2vw, 58px)/1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.landing-postcard:hover img {
+  transform: scale(1.06);
+}
+.landing-destinations > p {
+  font-size: 14px;
+}
+.landing-motion .landing-journey {
+  height: 265svh;
+}
+.landing-motion .landing-pin {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+.landing-motion .landing-destinations {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+}
+.home-page.noma-landing.landing-motion .landing-hero {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  clip-path: inset(
+    calc(22svh * var(--fold, 0)) calc(36.5vw * var(--fold, 0))
+      calc(23svh * var(--fold, 0)) round calc(9px * var(--fold, 0))
+  );
+  opacity: var(--hero-fade, 1);
+  will-change: clip-path;
+}
+.landing-motion .hero-copy,
+.landing-motion .landing-rail {
+  opacity: var(--front-fade, 1);
+}
+.landing-motion .landing-postcard {
+  transform: translate3d(
+      calc(var(--card-index) * -29.8vw * (1 - var(--spread, 0))),
+      0,
+      calc(abs(var(--card-index)) * -155px * (1 - var(--spread, 0)))
+    )
+    rotateY(calc(var(--card-index) * -47deg * (1 - var(--spread, 0))))
+    rotateZ(calc(var(--card-index) * 5deg * var(--spread, 0)));
+}
+.landing-catalog,
+.landing-lower {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  padding-bottom: 30px;
+}
+.landing-motion .landing-catalog,
+.landing-motion footer {
+  border-radius: 50% 50% 0 0 / var(--bow, 0px) var(--bow, 0px) 0 0;
+}
+.landing-motion .home-search {
+  transform: perspective(1200px)
+    rotateX(calc((1 - var(--finder-lift, 1)) * 24deg))
+    scale(calc(0.91 + 0.09 * var(--finder-lift, 1)));
+}
+.home-page.noma-landing .search-wrap {
+  position: relative;
+  inset: auto;
+  transform: none;
+  padding: clamp(46px, 7vw, 110px) var(--edge) 0;
+  margin: 0;
+  max-width: none;
+  scroll-margin-top: 25px;
+}
+.home-page.noma-landing .home-search {
+  display: flex;
+  align-items: center;
+  min-height: 112px;
+  margin: 0;
+  padding: 22px 25px;
+  border: 1px solid #25291e42;
+  background: #fffdf6;
+  border-radius: 24px;
+  box-shadow: 0 16px 44px #49401c0a;
+  color: var(--ink);
+  gap: 24px;
+}
+.home-page.noma-landing .home-search label,
+.home-page.noma-landing .home-search .search-intro {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+}
+.home-page.noma-landing .home-search label {
+  border-left: 1px solid #ddd;
+}
+.home-page.noma-landing .home-search label > span,
+.home-page.noma-landing .small-label {
+  display: block;
+  font:
+    600 11px Arial,
+    sans-serif;
+  color: #656c5c;
+  margin-bottom: 9px;
+  letter-spacing: 0.06em;
+}
+.home-page.noma-landing .search-intro strong {
+  font:
+    500 16px Arial,
+    sans-serif;
+}
+.home-page.noma-landing .home-search select {
+  width: 100%;
+  font:
+    14px Arial,
+    sans-serif;
+  color: #676b65;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  outline-offset: 5px;
+}
+.home-page.noma-landing .home-search .button.primary {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px 26px;
+  border-radius: 60px;
+  white-space: nowrap;
+  font:
+    600 14px Arial,
+    sans-serif;
+}
+.home-page.noma-landing .home-search .button.primary:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+.landing-search-note {
+  font-size: 12px;
+  color: #606459;
+  margin-top: 16px;
+}
+.home-page.noma-landing .section {
+  padding: 85px var(--edge);
+  margin: 0;
+}
+.home-page.noma-landing .rental-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 25px 6vw;
+  padding-bottom: 64px;
+  background-color: var(--paper);
+  border-color: #d3dacb;
+}
+.home-page.noma-landing .rental-intro h2 {
+  font-size: clamp(36px, 3.8vw, 65px);
+  line-height: 1.08;
+  max-width: 25ch;
+}
+.home-page.noma-landing .rental-intro > p,
+.home-page.noma-landing .prototype-copy,
+.home-page.noma-landing .section-heading p {
+  color: #606459;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.home-page.noma-landing .rental-topic-links {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  margin: 0;
+  align-content: start;
+  gap: 12px;
+}
+.home-page.noma-landing .rental-topic-links a {
+  border: 1px solid #cdd1c0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  padding: 13px 18px;
+  border-radius: 99px;
+}
+.home-page.noma-landing .rental-topic-links a:hover {
+  background: var(--sun);
+}
+.home-page.noma-landing .section-heading {
+  margin-bottom: 40px;
+  align-items: end;
+  gap: 30px;
+}
+.home-page.noma-landing .section-heading h2 {
+  margin-top: 20px;
+  max-width: 16ch;
+}
+.home-page.noma-landing .text-link {
+  color: var(--ink);
+  border-color: #8a9178;
+}
+.home-page.noma-landing .property-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 70px 4vw;
+  margin-top: 34px;
+  padding-bottom: 70px;
+}
+.home-page.noma-landing .property-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  min-width: 0;
+  color: var(--ink);
+}
+.home-page.noma-landing .property-card:nth-child(even) {
+  translate: 0 65px;
+}
+.home-page.noma-landing .card-photo,
+.home-page.noma-landing .upcoming-image {
+  aspect-ratio: 1.48;
+  height: auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.home-page.noma-landing .property-card:nth-child(2) .card-photo,
+.home-page.noma-landing .property-card:nth-child(3) .card-photo,
+.home-page.noma-landing .property-card:nth-child(2) .upcoming-image,
+.home-page.noma-landing .property-card:nth-child(3) .upcoming-image {
+  aspect-ratio: 1.12;
+}
+.home-page.noma-landing .card-photo .photo-select {
+  height: 100%;
+  width: 100%;
+}
+.home-page.noma-landing .card-photo img {
+  transition: transform 0.8s;
+}
+.home-page.noma-landing .property-card:hover .card-photo img {
+  transform: scale(1.04);
+}
+.home-page.noma-landing .upcoming-image {
+  background-color: #e8e5d7;
+  color: #66745d;
+}
+.home-page.noma-landing .upcoming-image svg {
+  color: #778969;
+}
+.home-page.noma-landing .upcoming-image span {
+  background: #f7f4eb;
+  color: #4c5942;
+}
+.home-page.noma-landing .card-body {
+  padding: 23px 0 0;
+}
+.home-page.noma-landing .price {
+  font-size: 17px;
+  font-weight: 500;
+}
+.home-page.noma-landing .price small {
+  color: #676b65;
+  font-size: 13px;
+}
+.home-page.noma-landing .card-title {
+  font:
+    normal clamp(30px, 3.2vw, 60px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 10px 0 15px;
+  color: var(--ink);
+}
+.home-page.noma-landing .location,
+.home-page.noma-landing .specs,
+.home-page.noma-landing .upcoming-status {
+  color: #606459;
+  font-size: 13px;
+  border-color: #d5d9ca;
+}
+.home-page.noma-landing .neighbourhood-section {
+  background: var(--paper);
+  padding-bottom: 65px;
+}
+.home-page.noma-landing .neighbourhood-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.home-page.noma-landing .neighbourhood-card {
+  border-radius: 9px;
+  min-height: 320px;
+}
+.home-page.noma-landing .neighbourhood-card h3 {
+  font:
+    normal 30px/1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  color: white;
+}
+.landing-story {
+  height: 175svh;
+  position: relative;
+  background: var(--paper);
+}
+.landing-story-frame {
+  height: 100svh;
+  min-height: 600px;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: var(--paper);
+}
+.landing-story-frame > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.landing-story-frame:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #07100bb8, transparent 95%),
+    linear-gradient(transparent 55%, #11180e65);
+}
+.landing-ribbon {
+  display: none;
+}
+.landing-motion .landing-story-frame > img,
+.landing-motion .landing-story-frame:after {
+  clip-path: circle(var(--scene-radius, 100%) at 50% var(--scene-center, 50%));
+}
+.landing-motion .landing-story-frame > img {
+  transform: scale(var(--scene-scale, 1));
+}
+.landing-motion .landing-story-copy {
+  opacity: var(--scene-copy, 1);
+  transform: translateY(calc((1 - var(--scene-copy, 1)) * 78px));
+}
+.landing-motion .landing-ribbon {
+  display: block;
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  z-index: -3;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: var(--ribbon-fade, 0);
+  overflow: hidden;
+}
+.landing-ribbon > span {
+  display: block;
+  font:
+    italic 10vw/1.2 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  translate: var(--ribbon-shift, 0) 0;
+}
+.landing-ribbon b {
+  font:
+    normal 8vw Arial,
+    sans-serif;
+  color: #c48a21;
+  margin: 0 4vw;
+}
+.landing-story-copy {
+  padding: 80px var(--edge);
+  width: 100%;
+}
+.home-page.noma-landing .landing-story-copy h2 {
+  color: var(--paper);
+  font-size: clamp(64px, 10vw, 160px);
+  line-height: 0.98;
+  margin: 24px 0;
+}
+.home-page.noma-landing .landing-story-copy h2 em {
+  color: var(--paper);
+}
+.landing-story-copy > p {
+  max-width: 35ch;
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 28px 0;
+}
+.home-page.noma-landing .map-story {
+  margin: 80px var(--edge);
+  background: #e8ecdf;
+  color: var(--ink);
+  border: 1px solid #d5dacb;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.home-page.noma-landing .map-story-copy {
+  padding: 60px 4vw;
+}
+.home-page.noma-landing .map-story-copy h2 {
+  font-size: clamp(48px, 5vw, 80px);
+}
+.home-page.noma-landing .map-story-copy p,
+.home-page.noma-landing .map-benefit,
+.home-page.noma-landing .map-benefit small {
+  color: #606459;
+}
+.home-page.noma-landing .map-benefit {
+  border-color: #c8d0bd;
+}
+.home-page.noma-landing .map-story-art .button.primary {
+  background: var(--sun);
+  color: var(--ink);
+}
+.home-page.noma-landing .steps {
+  gap: 32px;
+}
+.home-page.noma-landing .steps > div {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #bfc7b2;
+  background: transparent;
+  padding: 26px 0;
+}
+.home-page.noma-landing .steps > div > span {
+  color: #5d7148;
+}
+.home-page.noma-landing .steps h3 {
+  font:
+    normal 34px/1.12 Georgia,
+    serif;
+  color: var(--ink);
+}
+.home-page.noma-landing .steps p {
+  color: #606459;
+}
+.home-page.noma-landing footer {
+  position: relative;
+  background: #202b21;
+  color: var(--paper);
+  padding: 80px var(--edge) 0;
+  border: 0;
+  overflow: hidden;
+}
+.landing-footer-links {
+  display: flex;
+  gap: 3.5vw;
+  align-items: center;
+  font-size: 15px;
+  position: relative;
+  z-index: 1;
+}
+.landing-footer-links > a:last-child {
+  margin-left: auto;
+  border: 1px solid #f7f4eb87;
+  border-radius: 50px;
+  padding: 15px 27px;
+}
+.landing-footer-links a:hover {
+  color: var(--sun);
+}
+.landing-signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    bold 15.3vw/1 Arial,
+    sans-serif;
+  letter-spacing: -0.092em;
+  color: var(--sun);
+  margin: 5vw 0 4vw -1vw;
+  white-space: nowrap;
+  user-select: none;
+}
+.landing-signature .landing-sun {
+  width: 6vw;
+  height: 6vw;
+  align-self: start;
+  margin: 1vw 0 0 1.5vw;
+  animation: none;
+}
+.home-page.noma-landing .footer-top {
+  display: none;
+}
+.home-page.noma-landing .footer-bottom {
+  margin: 0;
+  padding: 25px 0;
+  border-color: #f7f4eb50;
+  color: #e3e3d3;
+  font-size: 12px;
+  gap: 25px;
+}
+.noma-landing.landing-motion .reveal,
+.noma-landing.landing-motion .property-card {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s,
+    transform 1s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.noma-landing.landing-motion .landing-shown,
+.noma-landing.landing-motion .property-card:focus-within {
+  opacity: 1;
+  transform: none;
+}
+.noma-landing.landing-motion .property-card .card-photo,
+.noma-landing.landing-motion .property-card .upcoming-image {
+  clip-path: inset(var(--tile-inset, 0%) round 12px);
+}
+.noma-landing.landing-motion .property-card .card-photo img {
+  transform: translateY(var(--tile-drift, 0%)) scale(1.12);
+}
+.noma-landing.landing-motion .property-card:focus-within .card-photo {
+  clip-path: none;
+}
+body .home-masthead .header {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 104px;
+  padding: 24px 4.6vw;
+}
+@media (max-width: 1000px) {
+  .home-masthead .header .nav {
+    gap: 20px;
+  }
+  .home-page.noma-landing .home-search {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .home-page.noma-landing .home-search > * {
+    flex: 1 1 35% !important;
+  }
+  .home-page.noma-landing .home-search .search-intro {
+    border: 0;
+  }
+  .home-page.noma-landing .home-search .button.primary {
+    min-width: 40%;
+  }
+  .landing-art-credit {
+    max-width: 170px;
+  }
+  .home-page.noma-landing .neighbourhood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-page.noma-landing .map-story-copy {
+    padding: 38px;
+  }
+  .landing-scroll {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  body .home-masthead .header {
+    height: 82px;
+    padding: 18px 6vw;
+    top: 100%;
+  }
+  .home-page.noma-landing {
+    --edge: 6vw;
+  }
+  .home-masthead .header {
+    padding: 18px 6vw;
+    height: 82px;
+    top: 100%;
+  }
+  .home-masthead .header .nav.open {
+    position: absolute;
+    top: 78px;
+    left: 6vw;
+    right: 6vw;
+    display: flex;
+    background: #f7f4eb;
+    color: #23251d;
+    border-radius: 18px;
+    padding: 25px;
+  }
+  .home-masthead .header .nav.open a {
+    color: #23251d;
+  }
+  .home-masthead .header .nav:not(.open) {
+    display: none;
+  }
+  .home-page.noma-landing .landing-hero {
+    min-height: 700px;
+    height: calc(100svh - 60px);
+  }
+  .home-page.noma-landing .landing-hero .hero-copy {
+    top: 46%;
+    left: var(--edge);
+    right: var(--edge);
+  }
+  .home-page.noma-landing .landing-hero .hero-image {
+    object-position: 64% center;
+  }
+  .home-page.noma-landing .landing-hero h1 {
+    font-size: clamp(58px, 12.5vw, 95px);
+    margin: 24px 0;
+  }
+  .home-page.noma-landing .landing-hero h1 em {
+    font-size: 0.82em;
+    max-width: 15ch;
+    line-height: 1.05;
+    margin-top: 8px;
+  }
+  .home-page.noma-landing .eyebrow.light {
+    font-size: 9px;
+    gap: 10px;
+  }
+  .landing-sun {
+    width: 31px;
+    height: 31px;
+  }
+  .home-page.noma-landing .landing-hero .hero-copy > p {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .landing-find {
+    font-size: 14px;
+    padding: 17px 23px;
+  }
+  .landing-rail {
+    bottom: 28px;
+    padding-top: 20px;
+    align-items: start;
+    gap: 15px;
+  }
+  .landing-rail > div > span {
+    font-size: 8px;
+    max-width: 24ch;
+    line-height: 1.5;
+  }
+  .landing-rail strong {
+    font-size: 20px;
+  }
+  .landing-art-credit {
+    max-width: 125px;
+    font-size: 9px;
+  }
+  .landing-deck {
+    flex-direction: column;
+    gap: 1.8svh;
+  }
+  .landing-postcard {
+    height: 21svh;
+    width: 80vw;
+    padding: 20px;
+    align-items: center;
+  }
+  .landing-postcard span {
+    font-size: 32px;
+  }
+  .home-page.noma-landing .landing-destinations h2 {
+    font-size: 11vw;
+    max-width: 14ch;
+  }
+  .landing-destinations > p {
+    font-size: 12px;
+    max-width: 30ch;
+  }
+  .home-page.noma-landing.landing-motion .landing-hero {
+    clip-path: inset(
+      calc(38svh * var(--fold, 0)) calc(10vw * var(--fold, 0))
+        calc(41svh * var(--fold, 0)) round calc(9px * var(--fold, 0))
+    );
+  }
+  .landing-motion .landing-postcard {
+    transform: translate3d(
+        0,
+        calc(var(--card-index) * -22.8svh * (1 - var(--spread, 0))),
+        0
+      )
+      rotateZ(calc(var(--card-index) * 2deg * var(--spread, 0)));
+  }
+  .home-page.noma-landing .home-search {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 22px 16px;
+    gap: 24px 10px;
+    border-radius: 18px;
+  }
+  .home-page.noma-landing .home-search .search-intro {
+    grid-column: 1/-1;
+    padding: 0 0 20px;
+    border-bottom: 1px solid #ddd;
+  }
+  .home-page.noma-landing .home-search label {
+    padding: 0;
+    border: 0;
+  }
+  .home-page.noma-landing .home-search .button.primary {
+    grid-column: 1/-1;
+    padding: 17px;
+    min-width: 0;
+  }
+  .home-page.noma-landing .home-search select {
+    font-size: 13px;
+  }
+  .home-page.noma-landing .section {
+    padding: 60px var(--edge);
+  }
+  .home-page.noma-landing .rental-intro {
+    display: block;
+    padding-bottom: 60px;
+  }
+  .home-page.noma-landing .rental-intro h2 {
+    font-size: 38px;
+    margin: 20px 0;
+  }
+  .home-page.noma-landing .rental-intro > p {
+    font-size: 14px;
+    margin: 22px 0;
+  }
+  .home-page.noma-landing .rental-topic-links {
+    margin: 24px 0;
+    gap: 10px;
+  }
+  .home-page.noma-landing .rental-topic-links a {
+    font-size: 12px;
+    padding: 12px 15px;
+  }
+  .home-page.noma-landing .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 32px;
+  }
+  .home-page.noma-landing .section-heading h2 {
+    font-size: 12vw;
+  }
+  .home-page.noma-landing .property-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-bottom: 0;
+  }
+  .home-page.noma-landing .property-card:nth-child(even) {
+    translate: none;
+  }
+  .home-page.noma-landing .card-photo,
+  .home-page.noma-landing .upcoming-image {
+    aspect-ratio: 1.12;
+  }
+  .home-page.noma-landing .card-title {
+    font-size: 36px;
+  }
+  .home-page.noma-landing .neighbourhood-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .home-page.noma-landing .neighbourhood-card {
+    min-height: 280px;
+  }
+  .home-page.noma-landing .neighbourhood-card > div {
+    left: 14px;
+    right: 12px;
+    bottom: 22px;
+  }
+  .home-page.noma-landing .neighbourhood-card h3 {
+    font-size: 25px;
+  }
+  .home-page.noma-landing .neighbourhood-card p {
+    font-size: 11px;
+  }
+  .landing-story {
+    height: 145svh;
+  }
+  .landing-story-frame {
+    min-height: 620px;
+  }
+  .home-page.noma-landing .landing-story-copy h2 {
+    font-size: 18vw;
+  }
+  .landing-story-copy > p {
+    font-size: 18px;
+    max-width: 28ch;
+  }
+  .home-page.noma-landing .map-story {
+    margin: 50px var(--edge);
+    border-radius: 18px;
+  }
+  .home-page.noma-landing .map-story-copy {
+    padding: 35px 25px;
+  }
+  .home-page.noma-landing .map-story-copy h2 {
+    font-size: 45px;
+  }
+  .home-page.noma-landing .steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .home-page.noma-landing footer {
+    padding: 55px var(--edge) 0;
+  }
+  .landing-footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 10px;
+    font-size: 14px;
+  }
+  .landing-footer-links > a:last-child {
+    margin: 0;
+    justify-self: start;
+    padding: 11px 18px;
+  }
+  .landing-signature {
+    font-size: 15vw;
+    margin: 9vw 0 8vw -1vw;
+  }
+  .home-page.noma-landing .footer-bottom {
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-sun,
+  .landing-scroll > span:before {
+    animation: none;
+  }
+  .landing-story {
+    height: auto;
+  }
+  .landing-story-frame {
+    position: relative;
+    min-height: 650px;
+  }
+  .landing-postcard,
+  .landing-find,
+  .home-page.noma-landing .card-photo img {
+    transition: none;
+  }
+  .home-page.noma-landing .landing-destinations {
+    min-height: 850px;
+  }
+}

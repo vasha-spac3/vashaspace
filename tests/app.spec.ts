@@ -2,6 +2,8 @@ import { test, expect } from "./fixtures";
 test("homepage, discovery, selection, filtering and saving", async ({
   page,
 }, info) => {
+  // Allow cold Vite startup, full-page screenshots and map initialization on Windows.
+  test.setTimeout(120000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");

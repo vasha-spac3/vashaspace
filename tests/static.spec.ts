@@ -54,7 +54,7 @@ test.afterAll(async () => {
   await new Promise<void>((r, j) => server.close((e) => (e ? j(e) : r())));
 });
 
-test("reference hero keeps navigation, search and headline separated", async ({
+test("Noma landing keeps navigation, headline and search usable", async ({
   page,
 }, info) => {
   const widths =
@@ -66,8 +66,8 @@ test("reference hero keeps navigation, search and headline separated", async ({
     const search = await page.locator(".home-search").boundingBox();
     const headline = await page.locator(".reference-hero h1").boundingBox();
     const hero = await page.locator(".reference-hero").boundingBox();
-    expect(search!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
-    expect(headline!.y).toBeGreaterThan(search!.y + search!.height);
+    expect(search!.y).toBeGreaterThanOrEqual(hero!.y + hero!.height);
+    expect(headline!.y).toBeGreaterThan(header!.y + header!.height);
     expect(headline!.y + headline!.height).toBeLessThan(hero!.y + hero!.height);
     expect(
       await page.evaluate(
@@ -78,7 +78,7 @@ test("reference hero keeps navigation, search and headline separated", async ({
       await page
         .locator(".home-page > main")
         .evaluate((element) => getComputedStyle(element).backgroundColor),
-    ).toBe("rgb(11, 12, 11)");
+    ).toBe("rgb(247, 244, 235)");
     expect(
       await page
         .locator(".rental-intro")
@@ -104,6 +104,73 @@ test("reference hero keeps navigation, search and headline separated", async ({
   await page.screenshot({
     path: `test-results/${info.project.name}-reference-hero.png`,
   });
+});
+
+test("scroll folds the hero into neighbourhood cards and reveals the story", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`http://127.0.0.1:4182${base}/`);
+  await expect(page.locator(".noma-landing")).toHaveClass(/landing-motion/);
+  const hero = page.locator(".landing-hero");
+  const deck = page.locator(".landing-destinations");
+  await expect(hero).toHaveJSProperty("inert", false);
+  await expect(deck).toHaveJSProperty("inert", true);
+  await page
+    .locator(".landing-journey")
+    .evaluate((el) =>
+      window.scrollTo(
+        0,
+        el.getBoundingClientRect().top +
+          scrollY +
+          el.clientHeight -
+          innerHeight,
+      ),
+    );
+  await expect(hero).toHaveJSProperty("inert", true);
+  await expect(deck).toHaveJSProperty("inert", false);
+  await expect(deck.locator("a").first()).toBeInViewport();
+  await page.screenshot({ path: "test-results/landing-scroll-deck.png" });
+  const story = page.locator(".landing-story");
+  await story.evaluate((el) =>
+    window.scrollTo(
+      0,
+      el.getBoundingClientRect().top + scrollY + innerHeight * 0.3,
+    ),
+  );
+  await expect
+    .poll(() =>
+      page
+        .locator(".landing-story-frame")
+        .evaluate((el) =>
+          Number(getComputedStyle(el).getPropertyValue("--scene-copy")),
+        ),
+    )
+    .toBe(1);
+  await page.screenshot({ path: "test-results/landing-scroll-story.png" });
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await expect
+    .poll(() =>
+      page
+        .locator(".landing-signature span")
+        .first()
+        .evaluate((el) => Number(getComputedStyle(el).opacity)),
+    )
+    .toBe(1);
+  await page.screenshot({ path: "test-results/landing-scroll-footer.png" });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(hero).toHaveJSProperty("inert", false);
+  await expect(deck).toHaveJSProperty("inert", false);
+  expect(errors).toEqual([]);
 });
 
 test("50 upcoming spaces show supplied prices, filters and image placeholders", async ({
